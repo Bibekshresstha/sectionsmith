@@ -1,0 +1,65 @@
+{
+  "sectionsmith": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "split_hero": {
+      "pause_video": "Pause background video",
+      "play_video": "Play background video"
+    },
+    "shop_the_look": {
+      "hotspot_label": "{{ number }}: {{ title }}",
+      "placeholder_title": "Product name",
+      "view_product": "View product",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price"
+    },
+    "before_after": {
+      "before": "Before",
+      "after": "After",
+      "slider_label": "Compare {{ before }} and {{ after }}",
+      "value_text": "{{ before_share }}% {{ before }}, {{ after_share }}% {{ after }}"
+    },
+    "testimonials": {
+      "carousel": "carousel",
+      "carousel_label": "Testimonials",
+      "track_label": "Testimonials, scroll sideways for more",
+      "slide": "testimonial",
+      "slide_label": "{{ index }} of {{ total }}",
+      "previous": "Previous testimonial",
+      "next": "Next testimonial",
+      "stop": "Stop moving testimonials",
+      "start": "Start moving testimonials",
+      "rating": "Rated {{ rating }} out of {{ max }}",
+      "purchased": "Bought the {{ title }}"
+    },
+    "marquee": {
+      "pause": "Pause scrolling text",
+      "play": "Play scrolling text"
+    },
+    "countdown": {
+      "region_label": "Announcement",
+      "ends_in": "Ends in",
+      "ends_on": "Ends {{ date }}",
+      "days_short": "d",
+      "hours_short": "h",
+      "minutes_short": "m",
+      "seconds_short": "s",
+      "day": "day",
+      "days": "days",
+      "hour": "hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "close": "Close announcement",
+      "editor_ended": "This bar ended on {{ date }} and is hidden from visitors.",
+      "editor_no_date": "Add an end date to start the countdown."
+    },
+    "comparison_table": {
+      "label": "Comparison",
+      "yes": "Yes",
+      "no": "No",
+      "partial": "Partly"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{%- doc -%}
+  One comparison-table value: a tick, a cross, "partly", or short text. Icons carry
+  hidden text so screen readers hear "Yes", "No" or "Partly".
+
+  @param {string} value - 'yes', 'no', 'partial' or 'text'.
+  @param {string} [text] - Shown when value is 'text'.
+
+  @example
+  {% render 'ss-table-cell', value: block.settings.us_value, text: block.settings.us_text %}
+{%- enddoc -%}
+{%- case value -%}
+  {%- when 'yes' -%}
+    <span class="ss-table__mark ss-table__mark--yes">{% render 'ss-icon', name: 'check' %}<span class="ss-visually-hidden">{{ 'sectionsmith.comparison_table.yes' | t }}</span></span>
+  {%- when 'no' -%}
+    <span class="ss-table__mark ss-table__mark--no">{% render 'ss-icon', name: 'cross' %}<span class="ss-visually-hidden">{{ 'sectionsmith.comparison_table.no' | t }}</span></span>
+  {%- when 'partial' -%}
+    <span class="ss-table__mark ss-table__mark--partial">{% render 'ss-icon', name: 'minus' %}<span class="ss-visually-hidden">{{ 'sectionsmith.comparison_table.partial' | t }}</span></span>
+  {%- else -%}
+    <span class="ss-table__text">{{ text | escape }}</span>
+{%- endcase -%}

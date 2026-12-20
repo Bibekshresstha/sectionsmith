@@ -1,0 +1,105 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <title>
+      {{ page_title }}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- liquid
+      assign heading_font = settings.type_header_font
+      assign body_font = settings.type_body_font
+      assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+    -%}
+
+    {{ content_for_header }}
+
+    {% style %}
+      {{ heading_font | font_face: font_display: 'swap' }}
+      {{ body_font | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+
+      :root {
+        --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+        --font-body-style: {{ body_font.style }};
+        --font-body-weight: {{ body_font.weight }};
+        --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --font-heading-style: {{ heading_font.style }};
+        --font-heading-weight: {{ heading_font.weight }};
+        --ss-page-width: {{ settings.page_width }}px;
+        --ss-button-radius: {{ settings.button_radius }}px;
+      }
+
+      {% for scheme in settings.color_schemes -%}
+        {%- if forloop.first %}:root, {% endif -%}
+        .color-{{ scheme.id }} {
+          --color-background: {{ scheme.settings.background }};
+          --color-foreground: {{ scheme.settings.text }};
+          --color-accent: {{ scheme.settings.accent }};
+          --color-button: {{ scheme.settings.button }};
+          --color-button-label: {{ scheme.settings.button_label }};
+        }
+      {% endfor %}
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--color-background);
+        color: var(--color-foreground);
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        font-weight: var(--font-body-weight);
+        font-size: 1rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        padding: 12px 16px;
+        background: var(--color-foreground);
+        color: var(--color-background);
+        transform: translateY(-200%);
+      }
+
+      .skip-link:focus {
+        transform: none;
+      }
+
+      main:focus {
+        outline: none;
+      }
+    {% endstyle %}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#MainContent">{{ 'sectionsmith.accessibility.skip_to_content' | t }}</a>
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+  </body>
+</html>

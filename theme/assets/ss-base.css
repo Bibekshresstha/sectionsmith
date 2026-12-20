@@ -1,0 +1,201 @@
+/*
+  Sectionsmith base styles, shared by every ss-* section.
+  Each section loads this file with `stylesheet_tag`; browsers fetch it once.
+
+  Public custom properties (set them in your theme to tune the whole pack):
+    --ss-page-width       max content width      (falls back to --page-width, then 1280px)
+    --ss-gutter           side padding           (fluid 20px to 48px)
+    --ss-button-radius    button corner radius   (falls back to --buttons-radius, then 4px)
+    --ss-font-heading     heading font family    (falls back to --font-heading-family)
+    --ss-font-body        body font family       (falls back to --font-body-family)
+
+  Color properties (--ss-bg, --ss-fg, --ss-accent, --ss-button, --ss-button-label,
+  --ss-secondary-label) come from the section's color scheme via snippets/ss-scheme-vars.liquid.
+  Type sizes use em so they follow the host theme's body size.
+*/
+
+.ss-section {
+  --ss-gutter: clamp(20px, 5vw, 48px);
+  --ss-line: color-mix(in srgb, var(--ss-fg, currentColor) 16%, transparent);
+  --ss-muted: color-mix(in srgb, var(--ss-fg, currentColor) 74%, var(--ss-bg, #fff));
+  background: var(--ss-bg, transparent);
+  color: var(--ss-fg, inherit);
+  font-family: var(--ss-font-body, var(--font-body-family, inherit));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ss-section *,
+.ss-section *::before,
+.ss-section *::after {
+  box-sizing: border-box;
+}
+
+.ss-section img,
+.ss-section video,
+.ss-section svg {
+  display: block;
+  max-width: 100%;
+}
+
+.ss-container {
+  width: 100%;
+  max-width: calc(var(--ss-page-width, var(--page-width, 1280px)) + var(--ss-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--ss-gutter);
+}
+
+.ss-heading {
+  margin: 0;
+  font-family: var(--ss-font-heading, var(--font-heading-family, inherit));
+  font-style: var(--font-heading-style, normal);
+  font-weight: var(--ss-heading-weight, var(--font-heading-weight, 500));
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.ss-heading--s { font-size: clamp(1.25em, 1.15em + 0.5vw, 1.5em); }
+.ss-heading--m { font-size: clamp(1.6em, 1.35em + 1vw, 2.25em); }
+.ss-heading--l { font-size: clamp(2em, 1.5em + 2vw, 3.25em); }
+.ss-heading--xl { font-size: clamp(2.5em, 1.6em + 3.6vw, 4.75em); }
+
+.ss-subheading {
+  margin: 0;
+  font-size: 0.9375em;
+  letter-spacing: 0.01em;
+  color: var(--ss-muted);
+}
+
+.ss-rte > * { margin-block: 0 0.75em; }
+.ss-rte > :last-child { margin-block-end: 0; }
+.ss-rte a { color: inherit; text-underline-offset: 0.2em; }
+.ss-rte ul,
+.ss-rte ol { padding-inline-start: 1.25em; }
+
+.ss-text-left { text-align: start; }
+.ss-text-center { text-align: center; }
+.ss-text-right { text-align: end; }
+
+.ss-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ss-text-center .ss-buttons { justify-content: center; }
+.ss-text-right .ss-buttons { justify-content: flex-end; }
+
+.ss-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0.7em 1.6em;
+  border: 1px solid var(--ss-button, currentColor);
+  border-radius: var(--ss-button-radius, var(--buttons-radius, 4px));
+  background: var(--ss-button, currentColor);
+  color: var(--ss-button-label, #fff);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ss-button:hover {
+  background: color-mix(in srgb, var(--ss-button, currentColor) 86%, var(--ss-bg, #fff));
+}
+
+.ss-button--secondary {
+  background: transparent;
+  color: var(--ss-secondary-label, currentColor);
+  border-color: currentColor;
+}
+
+.ss-button--secondary:hover {
+  background: color-mix(in srgb, var(--ss-secondary-label, currentColor) 8%, transparent);
+}
+
+.ss-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.ss-link:hover { text-decoration-thickness: 2px; }
+
+.ss-icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ss-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.ss-icon-button:hover { border-color: currentColor; }
+
+.ss-icon-button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ss-icon-button svg,
+.ss-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.ss-section :focus-visible {
+  outline: 2px solid var(--ss-focus, currentColor);
+  outline-offset: 3px;
+}
+
+.ss-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ss-placeholder {
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--ss-fg, #000) 7%, var(--ss-bg, #fff));
+  fill: color-mix(in srgb, var(--ss-fg, #000) 30%, transparent);
+}
+
+.ss-editor-notice {
+  margin: 0;
+  padding: 12px var(--ss-gutter);
+  font-size: 0.875em;
+  text-align: center;
+  background: color-mix(in srgb, var(--ss-fg, #000) 8%, var(--ss-bg, #fff));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-section *,
+  .ss-section *::before,
+  .ss-section *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

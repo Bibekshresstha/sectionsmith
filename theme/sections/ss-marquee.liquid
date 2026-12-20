@@ -1,0 +1,333 @@
+{%- comment -%}
+  Sectionsmith: Marquee
+  A scrolling strip of short messages or logos. Pure CSS animation; ss-marquee.js only
+  wires the pause button (WCAG 2.2.2). With reduced motion the strip stands still and
+  wraps, and the duplicate copy used for the seamless loop is hidden and inert.
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-marquee {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+    --ss-marquee-duration: {{ section.settings.seconds_per_loop }}s;
+    --ss-marquee-logo-height: {{ section.settings.logo_height }}px;
+    --ss-marquee-pad: {{ section.settings.padding }}px;
+  }
+{%- endstyle -%}
+
+<ss-marquee
+  class="ss-section ss-marquee ss-marquee--{{ section.settings.direction }} ss-marquee--{{ section.settings.text_size }}{% if section.settings.pause_on_hover %} ss-marquee--hover-pause{% endif %} color-{{ scheme }}"
+  data-label-pause="{{ 'sectionsmith.marquee.pause' | t }}"
+  data-label-play="{{ 'sectionsmith.marquee.play' | t }}"
+>
+  <div class="ss-marquee__viewport">
+    {%- for copy in (1..2) -%}
+      <ul class="ss-marquee__group"{% if copy == 2 %} aria-hidden="true" inert{% endif %}>
+        {%- for block in section.blocks -%}
+          <li class="ss-marquee__item ss-marquee__item--{{ block.type }}"{% if copy == 1 %} {{ block.shopify_attributes }}{% endif %}>
+            {%- if block.settings.link != blank -%}<a class="ss-marquee__link" href="{{ block.settings.link }}">{%- endif -%}
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                <span class="ss-marquee__text">{{ block.settings.text }}</span>
+              {%- when 'image' -%}
+                {%- if block.settings.image != blank -%}
+                  {%- liquid
+                    assign logo_height = section.settings.logo_height | times: 2
+                    assign logo_alt = block.settings.image.alt
+                    if logo_alt == blank
+                      assign logo_alt = block.settings.label
+                    endif
+                  -%}
+                  {{
+                    block.settings.image
+                    | image_url: height: logo_height
+                    | image_tag: loading: 'lazy', alt: logo_alt, class: 'ss-marquee__logo'
+                  }}
+                {%- else -%}
+                  <span class="ss-marquee__text">{{ block.settings.label | escape }}</span>
+                {%- endif -%}
+            {%- endcase -%}
+            {%- if block.settings.link != blank -%}</a>{%- endif -%}
+            {%- if section.settings.separator != 'none' -%}
+              <span class="ss-marquee__separator ss-marquee__separator--{{ section.settings.separator }}" aria-hidden="true"></span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="ss-icon-button ss-marquee__toggle" aria-label="{{ 'sectionsmith.marquee.pause' | t }}">
+    <span class="ss-marquee__icon-pause">{% render 'ss-icon', name: 'pause' %}</span>
+    <span class="ss-marquee__icon-play">{% render 'ss-icon', name: 'play' %}</span>
+  </button>
+</ss-marquee>
+<script src="{{ 'ss-marquee.js' | asset_url }}" type="module"></script>
+
+{% stylesheet %}
+  .ss-marquee {
+    --ss-marquee-gap: clamp(28px, 4vw, 56px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: var(--ss-marquee-pad, 20px);
+    padding-inline-end: 12px;
+    overflow: hidden;
+  }
+
+  .ss-marquee__viewport {
+    display: flex;
+    flex: 1;
+    gap: var(--ss-marquee-gap);
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .ss-marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--ss-marquee-gap);
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: ss-marquee-scroll var(--ss-marquee-duration, 30s) linear infinite;
+  }
+
+  .ss-marquee--right .ss-marquee__group { animation-direction: reverse; }
+
+  .ss-marquee[paused] .ss-marquee__group,
+  .ss-marquee--hover-pause:hover .ss-marquee__group,
+  .ss-marquee:focus-within .ss-marquee__group {
+    animation-play-state: paused;
+  }
+
+  @keyframes ss-marquee-scroll {
+    to { transform: translateX(calc(-100% - var(--ss-marquee-gap))); }
+  }
+
+  .ss-marquee__item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ss-marquee-gap);
+    white-space: nowrap;
+  }
+
+  .ss-marquee__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ss-marquee__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .ss-marquee__text { line-height: 1.2; }
+  .ss-marquee__text p { display: inline; margin: 0; }
+  .ss-marquee--small .ss-marquee__text { font-size: 0.9375em; font-weight: 500; }
+  .ss-marquee--medium .ss-marquee__text { font-size: 1.25em; font-weight: 500; }
+
+  .ss-marquee--large .ss-marquee__text {
+    font-family: var(--ss-font-heading, var(--font-heading-family, inherit));
+    font-size: clamp(1.75em, 1.3em + 2vw, 3em);
+    letter-spacing: -0.01em;
+  }
+
+  .ss-marquee__logo {
+    width: auto;
+    height: var(--ss-marquee-logo-height, 32px);
+    object-fit: contain;
+  }
+
+  .ss-marquee__separator {
+    display: block;
+    flex-shrink: 0;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .ss-marquee__separator--dot { width: 6px; height: 6px; border-radius: 999px; }
+  .ss-marquee__separator--line { width: 1px; height: 1.25em; }
+
+  .ss-marquee__separator--star {
+    width: 12px;
+    height: 12px;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+
+  /* Section CSS loads before ss-base.css, so overrides of base classes need the extra class. */
+  .ss-marquee .ss-marquee__toggle {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    background: var(--ss-bg, transparent);
+  }
+
+  .ss-marquee .ss-marquee__toggle svg { width: 16px; height: 16px; }
+  /* Reserve the button's space before the script runs, so the strip never shifts. */
+  ss-marquee:not(:defined) .ss-marquee__toggle { visibility: hidden; }
+  .ss-marquee__icon-play { display: none; }
+  .ss-marquee[paused] .ss-marquee__icon-play { display: contents; }
+  .ss-marquee[paused] .ss-marquee__icon-pause { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ss-marquee__viewport { mask-image: none; }
+    .ss-marquee__group {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      justify-content: center;
+      row-gap: 12px;
+      animation: none;
+    }
+    .ss-marquee__group[aria-hidden='true'],
+    .ss-marquee__toggle { display: none; }
+    .ss-marquee__item { white-space: normal; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "class": "ss-marquee-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "seconds_per_loop",
+      "label": "Speed",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 35,
+      "info": "Seconds for one full loop. Higher is slower."
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "left", "label": "Right to left" },
+        { "value": "right", "label": "Left to right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "Text size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "Separator",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "dot", "label": "Dot" },
+        { "value": "line", "label": "Line" },
+        { "value": "star", "label": "Star" }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true,
+      "info": "A pause button is always shown, as moving content must be stoppable."
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Solid hardwood frames"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name",
+          "info": "Read by screen readers when the logo has no alt text. Shown until a logo is chosen."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "Solid hardwood frames" } },
+        { "type": "text", "settings": { "text": "Finished by hand" } },
+        { "type": "text", "settings": { "text": "Free delivery over $500" } },
+        { "type": "text", "settings": { "text": "30-night home trial" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

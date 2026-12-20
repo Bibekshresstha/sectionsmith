@@ -1,0 +1,480 @@
+{%- comment -%}
+  Sectionsmith: Split hero
+  Image or video beside (or under) a heading, text and two buttons.
+  The first screen's image loads eagerly with high fetch priority; later copies lazy-load.
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign layout = section.settings.layout
+  assign media_loading = 'lazy'
+  assign media_priority = 'auto'
+  if section.index == blank or section.index <= 2
+    assign media_loading = 'eager'
+    assign media_priority = 'high'
+  endif
+
+  if layout == 'overlay'
+    assign media_sizes = '100vw'
+  else
+    assign media_vw = section.settings.media_width | append: 'vw'
+    assign media_sizes = '(min-width: 750px) ' | append: media_vw | append: ', 100vw'
+  endif
+
+  assign show_video = false
+  if section.settings.media_type == 'video' and section.settings.video != blank
+    assign show_video = true
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-hero {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+    --ss-hero-media-width: {{ section.settings.media_width }}%;
+    --ss-hero-overlay: {{ section.settings.overlay_color }};
+    --ss-hero-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+<div class="ss-section ss-hero ss-hero--{{ layout }} ss-hero--{{ section.settings.height }} ss-hero--{{ section.settings.vertical_alignment }}{% if section.settings.media_first_mobile %} ss-hero--media-first{% endif %} color-{{ scheme }}">
+  <div class="ss-hero__media">
+    {%- if show_video -%}
+      <ss-hero-video class="ss-hero__video">
+        {{
+          section.settings.video
+          | video_tag:
+            image_size: '1200x',
+            autoplay: false,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'metadata',
+            class: 'ss-hero__video-el'
+        }}
+        <button type="button" class="ss-icon-button ss-hero__video-toggle" data-label-pause="{{ 'sectionsmith.split_hero.pause_video' | t }}" data-label-play="{{ 'sectionsmith.split_hero.play_video' | t }}" aria-label="{{ 'sectionsmith.split_hero.play_video' | t }}">
+          <span class="ss-hero__icon-pause">{% render 'ss-icon', name: 'pause' %}</span>
+          <span class="ss-hero__icon-play">{% render 'ss-icon', name: 'play' %}</span>
+        </button>
+      </ss-hero-video>
+      <script src="{{ 'ss-hero-video.js' | asset_url }}" type="module"></script>
+    {%- else -%}
+      {%- render 'ss-image',
+        image: section.settings.image,
+        sizes: media_sizes,
+        loading: media_loading,
+        fetchpriority: media_priority,
+        class: 'ss-hero__image',
+        placeholder: 'lifestyle-1'
+      -%}
+    {%- endif -%}
+    {%- if section.settings.overlay_opacity > 0 -%}
+      <span class="ss-hero__overlay" aria-hidden="true"></span>
+    {%- endif -%}
+  </div>
+
+  <div class="ss-hero__content">
+    <div class="ss-hero__inner ss-text-{{ section.settings.text_alignment }}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'subheading' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="ss-subheading ss-hero__subheading" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          {%- when 'heading' -%}
+            {%- if block.settings.heading != blank -%}
+              {%- if block.settings.heading_tag == 'h1' -%}
+                <h1 class="ss-heading ss-heading--{{ block.settings.size }} ss-hero__heading" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h1>
+              {%- else -%}
+                <h2 class="ss-heading ss-heading--{{ block.settings.size }} ss-hero__heading" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+              {%- endif -%}
+            {%- endif -%}
+          {%- when 'text' -%}
+            {%- if block.settings.text != blank -%}
+              <div class="ss-rte ss-hero__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- endif -%}
+          {%- when 'buttons' -%}
+            {%- if block.settings.button_1_label != blank or block.settings.button_2_label != blank -%}
+              <div class="ss-buttons ss-hero__buttons" {{ block.shopify_attributes }}>
+                {%- if block.settings.button_1_label != blank -%}
+                  <a class="ss-button" href="{{ block.settings.button_1_link | default: routes.all_products_collection_url }}">{{ block.settings.button_1_label | escape }}</a>
+                {%- endif -%}
+                {%- if block.settings.button_2_label != blank -%}
+                  <a class="ss-button ss-button--secondary" href="{{ block.settings.button_2_link | default: routes.collections_url }}">{{ block.settings.button_2_label | escape }}</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ss-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    isolation: isolate;
+  }
+
+  .ss-hero__media {
+    position: relative;
+    min-height: 320px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--ss-fg, #000) 6%, var(--ss-bg, #fff));
+  }
+
+  .ss-hero__image,
+  .ss-hero__video,
+  .ss-hero__video-el {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ss-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--ss-hero-overlay, #000);
+    opacity: var(--ss-hero-overlay-opacity, 0);
+    pointer-events: none;
+  }
+
+  /* Section CSS loads before ss-base.css, so overrides of base classes need the extra class. */
+  .ss-hero .ss-hero__video-toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    border-color: transparent;
+    background: color-mix(in srgb, #000 55%, transparent);
+    color: #fff;
+  }
+
+  .ss-hero .ss-hero__video-toggle:hover {
+    background: color-mix(in srgb, #000 75%, transparent);
+  }
+
+  ss-hero-video:not(:defined) .ss-hero__video-toggle { display: none; }
+  .ss-hero__icon-play { display: none; }
+  ss-hero-video[paused] .ss-hero__icon-play { display: contents; }
+  ss-hero-video[paused] .ss-hero__icon-pause { display: none; }
+
+  .ss-hero__content {
+    display: flex;
+    padding: clamp(40px, 7vw, 96px) var(--ss-gutter);
+  }
+
+  .ss-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 34em;
+  }
+
+  .ss-hero__inner.ss-text-center { align-items: center; margin-inline: auto; }
+  .ss-hero__inner.ss-text-right { align-items: flex-end; margin-inline-start: auto; }
+
+  .ss-hero__heading { max-width: 12em; }
+  .ss-hero__text { max-width: 30em; font-size: 1.0625em; color: var(--ss-muted); }
+  .ss-hero__buttons { margin-top: 8px; }
+
+  .ss-hero:not(.ss-hero--media-first):not(.ss-hero--overlay) .ss-hero__media { order: 2; }
+
+  .ss-hero--overlay .ss-hero__media,
+  .ss-hero--overlay .ss-hero__content {
+    grid-area: 1 / 1;
+  }
+
+  .ss-hero--overlay .ss-hero__media {
+    aspect-ratio: auto;
+    min-height: 560px;
+  }
+
+  .ss-hero--overlay .ss-hero__content {
+    z-index: 1;
+    background: transparent;
+  }
+
+  .ss-hero--overlay .ss-hero__text { color: inherit; }
+
+  .ss-hero--top .ss-hero__content { align-items: flex-start; }
+  .ss-hero--center .ss-hero__content { align-items: center; }
+  .ss-hero--bottom .ss-hero__content { align-items: flex-end; }
+
+  @media (min-width: 750px) {
+    .ss-hero--media_left,
+    .ss-hero--media_right {
+      grid-template-columns: var(--ss-hero-media-width, 50%) 1fr;
+    }
+
+    .ss-hero--media_right {
+      grid-template-columns: 1fr var(--ss-hero-media-width, 50%);
+    }
+
+    .ss-hero .ss-hero__media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    /* Explicit placement wins over the mobile `order` swap. */
+    .ss-hero--media_left .ss-hero__media,
+    .ss-hero--media_right .ss-hero__content { grid-column: 1; grid-row: 1; }
+    .ss-hero--media_left .ss-hero__content,
+    .ss-hero--media_right .ss-hero__media { grid-column: 2; grid-row: 1; }
+
+    .ss-hero--media_left .ss-hero__content,
+    .ss-hero--media_right .ss-hero__content {
+      padding-inline: clamp(32px, 6vw, 96px);
+    }
+
+    .ss-hero--auto { min-height: 0; }
+    .ss-hero--auto .ss-hero__media { min-height: 420px; }
+    .ss-hero--medium { min-height: min(560px, 80svh); }
+    .ss-hero--large { min-height: min(760px, 92svh); }
+    .ss-hero--screen { min-height: 100svh; }
+
+    .ss-hero--overlay.ss-hero--medium .ss-hero__media { min-height: min(560px, 80svh); }
+    .ss-hero--overlay.ss-hero--large .ss-hero__media { min-height: min(760px, 92svh); }
+    .ss-hero--overlay.ss-hero--screen .ss-hero__media { min-height: 100svh; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Split hero",
+  "tag": "section",
+  "class": "ss-split-hero-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media type",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "video", "label": "Video" }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Portrait images (4:5) work best. Shown on mobile and while a video loads."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Plays muted on a loop with a pause button. It stays paused for visitors who ask for reduced motion.",
+      "visible_if": "{{ section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "Darkens the media. Use 30% or more when text sits on top of it."
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.overlay_opacity > 0 }}"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "media_left", "label": "Media left" },
+        { "value": "media_right", "label": "Media right" },
+        { "value": "overlay", "label": "Text over media" }
+      ],
+      "default": "media_right",
+      "info": "For text over media, pick a light-on-dark color scheme and an overlay of 30% or more."
+    },
+    {
+      "type": "range",
+      "id": "media_width",
+      "label": "Media width on desktop",
+      "min": 40,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 50,
+      "visible_if": "{{ section.settings.layout != 'overlay' }}"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height on desktop",
+      "options": [
+        { "value": "auto", "label": "Fit content" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "screen", "label": "Full screen" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Content position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "media_first_mobile",
+      "label": "Show media first on mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.layout != 'overlay' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "New season"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Furniture made to be lived with"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "m", "label": "Medium" },
+            { "value": "l", "label": "Large" },
+            { "value": "xl", "label": "Extra large" }
+          ],
+          "default": "xl"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading level",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" }
+          ],
+          "default": "h2",
+          "info": "Use H1 only when this is the page's main heading."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Solid oak and walnut pieces, finished by hand and delivered ready to use.</p>"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_1_label",
+          "label": "First button label",
+          "default": "Shop the collection",
+          "info": "Leave empty to hide the button."
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "First button link"
+        },
+        {
+          "type": "text",
+          "id": "button_2_label",
+          "label": "Second button label",
+          "default": "Visit a showroom",
+          "info": "Leave empty to hide the button."
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Second button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Split hero",
+      "blocks": [
+        { "type": "subheading" },
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "buttons" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer", "aside"]
+  }
+}
+{% endschema %}

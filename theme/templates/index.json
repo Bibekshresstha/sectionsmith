@@ -1,0 +1,291 @@
+{
+  "sections": {
+    "countdown": {
+      "type": "ss-countdown-bar",
+      "settings": {
+        "message": "Winter sale: <b>20% off</b> solid oak",
+        "link_label": "Shop the sale",
+        "link": "shopify://collections/all",
+        "end_date": "2027-01-31",
+        "end_time": "23:59",
+        "timezone": "America/New_York",
+        "show_seconds": true,
+        "after_end": "hide",
+        "ended_message": "The winter sale has ended. Thank you for shopping with us.",
+        "alignment": "center",
+        "dismissible": true,
+        "color_scheme": "scheme-4"
+      }
+    },
+    "hero": {
+      "type": "ss-split-hero",
+      "blocks": {
+        "subheading-1": {
+          "type": "subheading",
+          "settings": {
+            "text": "The living room edit"
+          }
+        },
+        "heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Furniture made to be lived with",
+            "size": "xl",
+            "heading_tag": "h2"
+          }
+        },
+        "text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Solid oak and walnut pieces, finished by hand and delivered ready to use.</p>"
+          }
+        },
+        "buttons-1": {
+          "type": "buttons",
+          "settings": {
+            "button_1_label": "Shop living room",
+            "button_1_link": "shopify://collections/quiet-living-spaces",
+            "button_2_label": "Book a showroom visit",
+            "button_2_link": "shopify://pages/showrooms"
+          }
+        }
+      },
+      "block_order": ["subheading-1", "heading-1", "text-1", "buttons-1"],
+      "settings": {
+        "media_type": "image",
+        "image": "shopify://shop_images/modular-taupe-oak-sofa-3.png",
+        "overlay_opacity": 0,
+        "overlay_color": "#000000",
+        "layout": "media_right",
+        "media_width": 50,
+        "height": "large",
+        "vertical_alignment": "center",
+        "text_alignment": "left",
+        "media_first_mobile": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "marquee": {
+      "type": "ss-marquee",
+      "blocks": {
+        "text-1": { "type": "text", "settings": { "text": "Solid hardwood frames" } },
+        "text-2": { "type": "text", "settings": { "text": "Finished by hand" } },
+        "text-3": { "type": "text", "settings": { "text": "Free delivery over $500" } },
+        "text-4": { "type": "text", "settings": { "text": "30-night home trial" } },
+        "text-5": { "type": "text", "settings": { "text": "10-year frame warranty" } }
+      },
+      "block_order": ["text-1", "text-2", "text-3", "text-4", "text-5"],
+      "settings": {
+        "seconds_per_loop": 35,
+        "direction": "left",
+        "text_size": "medium",
+        "separator": "star",
+        "logo_height": 32,
+        "pause_on_hover": true,
+        "padding": 20,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "look": {
+      "type": "ss-shop-the-look",
+      "blocks": {
+        "hotspot-sofa": {
+          "type": "hotspot",
+          "settings": {
+            "product": "belgian-linen-sectional-sofa",
+            "label": "Sectional sofa",
+            "x": 40,
+            "y": 56
+          }
+        },
+        "hotspot-rug": {
+          "type": "hotspot",
+          "settings": {
+            "product": "warm-sand-new-zealand-wool-runner",
+            "label": "Wool runner",
+            "x": 26,
+            "y": 74
+          }
+        },
+        "hotspot-vessel": {
+          "type": "hotspot",
+          "settings": {
+            "product": "handcrafted-ceramic-vessel",
+            "label": "Ceramic vessel",
+            "x": 87,
+            "y": 59
+          }
+        }
+      },
+      "block_order": ["hotspot-sofa", "hotspot-rug", "hotspot-vessel"],
+      "settings": {
+        "image": "shopify://shop_images/belgian-linen-sectional-sofa-3.png",
+        "image_position": "left",
+        "heading": "Shop the living room",
+        "text": "<p>Every piece in this room, ready to order. Pick a number to see the details.</p>",
+        "show_numbers": true,
+        "show_list": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "compare": {
+      "type": "ss-before-after",
+      "blocks": {
+        "comparison-1": {
+          "type": "comparison",
+          "settings": {
+            "before_image": "shopify://shop_images/stone-gray-storage-unit-1.png",
+            "before_label": "Closed",
+            "after_image": "shopify://shop_images/stone-gray-storage-unit-2.png",
+            "after_label": "Open",
+            "start_position": 55,
+            "caption": "Stone Gray Storage Unit: adjustable shelf behind soft-close doors."
+          }
+        }
+      },
+      "block_order": ["comparison-1"],
+      "settings": {
+        "heading": "Closed, then open",
+        "text": "<p>Drag the divider, or focus it and use the arrow keys, to see inside.</p>",
+        "text_alignment": "center",
+        "aspect_ratio": "1 / 1",
+        "show_labels": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "testimonials": {
+      "type": "ss-testimonials",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The table arrived wrapped like a gift and looks better every month.",
+            "author": "Maya R.",
+            "detail": "Portland, OR",
+            "rating": 5,
+            "product": "architectural-oak-dining-table"
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Four chairs, zero wobble. The oil finish took one coffee spill and wiped clean.",
+            "author": "Daniel K.",
+            "detail": "Toronto, ON",
+            "rating": 5,
+            "product": "oak-timber-dining-chair"
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "We sat on it in the showroom for an hour before ordering. Still the best seat in the house.",
+            "author": "Priya S.",
+            "detail": "Manchester, UK",
+            "rating": 5,
+            "product": "belgian-linen-sectional-sofa"
+          }
+        },
+        "testimonial-4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Delivery came in the slot I picked, and the team took all the packaging away.",
+            "author": "Tom B.",
+            "detail": "Melbourne, AU",
+            "rating": 4,
+            "product": "walnut-wood-floor-lamp"
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3", "testimonial-4"],
+      "settings": {
+        "heading": "Loved in real homes",
+        "slides_desktop": 3,
+        "show_rating": true,
+        "autoplay": false,
+        "autoplay_seconds": 7,
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "table": {
+      "type": "ss-comparison-table",
+      "blocks": {
+        "row-1": { "type": "row", "settings": { "feature": "Solid hardwood frame", "us_value": "yes", "them_1_value": "partial", "them_2_value": "no" } },
+        "row-2": { "type": "row", "settings": { "feature": "Finished by hand", "us_value": "yes", "them_1_value": "no", "them_2_value": "no" } },
+        "row-3": { "type": "row", "settings": { "feature": "Delivered assembled", "us_value": "yes", "them_1_value": "text", "them_1_text": "For a fee", "them_2_value": "no" } },
+        "row-4": { "type": "row", "settings": { "feature": "Home trial", "us_value": "text", "us_text": "30 nights", "them_1_value": "no", "them_2_value": "text", "them_2_text": "14 days" } },
+        "row-5": { "type": "row", "settings": { "feature": "Frame warranty", "us_value": "text", "us_text": "10 years", "them_1_value": "text", "them_1_text": "1 year", "them_2_value": "text", "them_2_text": "90 days" } }
+      },
+      "block_order": ["row-1", "row-2", "row-3", "row-4", "row-5"],
+      "settings": {
+        "heading": "How we compare",
+        "text": "<p>What you get from us, next to the usual options.</p>",
+        "text_alignment": "center",
+        "us_label": "",
+        "them_1_label": "Big-box stores",
+        "columns": "3",
+        "them_2_label": "Flat-pack online",
+        "highlight_us": true,
+        "footnote": "Sample comparison for a demo store.",
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "faq": {
+      "type": "ss-faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Most pieces arrive in 2 to 3 weeks. Made-to-order finishes take 6 to 8 weeks, and we confirm the date by email.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a piece?",
+            "answer": "<p>Yes. You have 30 days from delivery. We collect it from your home and refund you in full once it reaches us.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for an oiled finish?",
+            "answer": "<p>Wipe spills with a damp cloth. Re-oil once a year with the care kit that ships with every piece.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Do you deliver outside the US?",
+            "answer": "<p>We deliver to Canada, the UK and Australia. Duties are included in the price you see at checkout.</p>"
+          }
+        }
+      },
+      "block_order": ["question-1", "question-2", "question-3", "question-4"],
+      "settings": {
+        "heading": "Questions, answered",
+        "text": "<p>Delivery, care and returns, in short.</p>",
+        "layout": "side",
+        "one_at_a_time": true,
+        "open_first": true,
+        "contact_text": "Still deciding?",
+        "contact_link_label": "Ask our team",
+        "contact_link": "shopify://pages/contact",
+        "output_schema": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["countdown", "hero", "marquee", "look", "compare", "testimonials", "table", "faq"]
+}

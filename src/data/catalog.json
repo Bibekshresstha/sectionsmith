@@ -1,0 +1,1031 @@
+{
+  "shop": {
+    "name": "Haven & Hearth",
+    "currency": "USD",
+    "money_format": "${{amount}}",
+    "money_with_currency_format": "${{amount}} USD"
+  },
+  "products": [
+    {
+      "id": 4497,
+      "handle": "arched-walnut-frame-mirror",
+      "title": "Arched Walnut Frame Mirror",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "An inviting focal point for any room, this arched mirror is encased in smooth, hand-finished walnut that radiates warmth and quiet sophistication. Natural walnut grain brings organic beauty and rich texture to your wall Gently curved arch softens spaces, evoking calm and openness Expertly crafted frame ensures enduring style and structural integrity",
+      "url": "/products/arched-walnut-frame-mirror",
+      "available": true,
+      "price": 32900,
+      "price_max": 32900,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/63ae864b0baa1f5a1db98e89eb85ef6a.png?v=14759705",
+          "width": 768,
+          "height": 1344,
+          "alt": "Arched Walnut Frame Mirror"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/d098d97a-2101-47f4-a5ef-e874853588ab.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Arched Walnut Frame Mirror, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/fd5b9a33-324c-4da2-aab7-a07dfe0a7697.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Arched Walnut Frame Mirror in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4475,
+      "handle": "architectural-oak-dining-table",
+      "title": "Architectural Oak Dining Table",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "Designed as the quiet centerpiece of refined gatherings, this table blends solid oak craftsmanship with sculptural lines for everyday elegance. Hand-selected European oak creates a warm, organic presence Tapered legs and chamfered edges introduce subtle sophistication Matte finish preserves the wood’s natural character and soft touch",
+      "url": "/products/architectural-oak-dining-table",
+      "available": true,
+      "price": 320000,
+      "price_max": 320000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/e7a08527ce1bc2c912f19980c259d11f.png?v=14724234",
+          "width": 768,
+          "height": 1344,
+          "alt": "Architectural Oak Dining Table"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/a2fbe9e4-851b-4354-bd1d-cd6008fc8936.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Architectural Oak Dining Table, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/209ec08f-ac98-4591-b94c-3c164a07a1eb.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Architectural Oak Dining Table in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4485,
+      "handle": "ash-taupe-custom-oversized-carpet",
+      "title": "Ash Taupe Custom Oversized Carpet",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "An expanse of quiet grandeur: this ash taupe carpet is tailored to transform large spaces with serene sophistication. Every thread is hand-spun, every dimension made to order for a seamless fit. Bespoke sizing complements architectural scale and vision Dense, high-pile weave envelops rooms in hushed softness Sophisticated taupe palette harmonizes with modern or classic schemes",
+      "url": "/products/ash-taupe-custom-oversized-carpet",
+      "available": true,
+      "price": 720000,
+      "price_max": 720000,
+      "compare_at_price": 936000,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/4efc03d0485227deba1b6bf171567256.png?v=14784150",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash Taupe Custom Oversized Carpet"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b6cca628-63e6-4f0c-9d46-45f2c915d898.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash Taupe Custom Oversized Carpet, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/145f4d16-87d5-4961-9d56-76a084b9ee3f.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash Taupe Custom Oversized Carpet in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4477,
+      "handle": "ash-hardwood-dining-chair-with-linea-silhouette",
+      "title": "Ash hardwood dining chair with linea silhouette",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "The ash hardwood dining chair blends minimalist lines with ergonomic comfort, making each gathering feel intentional and serene. Smooth ash wood grain lends warmth and texture to your dining ensemble Linear profile supports posture without excess bulk Custom art insert included for a touch of curated luxury",
+      "url": "/products/ash-hardwood-dining-chair-with-linea-silhouette",
+      "available": true,
+      "price": 48000,
+      "price_max": 48000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/174913aa63e957dd86b4403907388654.png?v=14878257",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash hardwood dining chair with linea silhouette"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/fd20fe92-67a2-4345-be88-a8bdb13afd48.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash hardwood dining chair with linea silhouette, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/97598bb4-9953-4a82-a0c2-f4e8e2b6af96.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Ash hardwood dining chair with linea silhouette in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4484,
+      "handle": "belgian-linen-sectional-sofa",
+      "title": "Belgian Linen Sectional Sofa",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "Welcome guests with the effortless elegance and gentle touch of Belgian linen. This sectional invites lingering conversation and quiet repose, thanks to its breathable upholstery and relaxed silhouette. Plush, deep seats cradle you in softness while maintaining crisp lines Removable slipcovers make care simple, encouraging everyday enjoyment Solid hardwood frame ensures unwavering support for years of gatherings",
+      "url": "/products/belgian-linen-sectional-sofa",
+      "available": true,
+      "price": 429500,
+      "price_max": 429500,
+      "compare_at_price": 558350,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/ba5abd5021823f0c03a8b4b0cbf543a2.png?v=14759204",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian Linen Sectional Sofa"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/4abef0c7-ac75-481b-afbd-41096b7f0f0f.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian Linen Sectional Sofa, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/1b556fa9-ef2b-4489-ac37-bd96f923be1a.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian Linen Sectional Sofa in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4490,
+      "handle": "bettwasche-set-aus-belgischem-leinen",
+      "title": "Belgian linen bedding set",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "The gentle feel of Belgian linen gives your night's rest a subtly cool luxury. Naturally temperature-regulating – ensures a pleasant sleeping climate in every season Finely pre-washed for a soft, relaxing surface that becomes smoother with every wash Unobtrusive color palette, inspired by calm European interiors",
+      "url": "/products/bettwasche-set-aus-belgischem-leinen",
+      "available": true,
+      "price": 39500,
+      "price_max": 39500,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/5532a61ed5dd6e68f96134688410434f.png?v=14802144",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian linen bedding set"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/a6d71c50-21cb-4425-a4e9-ef1847a03de3.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian linen bedding set, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/689adcd5-2621-4ffb-87da-e76ed225cf57.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Belgian linen bedding set in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4480,
+      "handle": "handcrafted-ceramic-vase-in-sand-glaze",
+      "title": "Handcrafted Ceramic Vase In Sand Glaze",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "Every vase tells a story—this one is shaped by hand and finished in a calming sand glaze. Display it on shelves or tables for a subtle touch of artistry. Unique form adds organic character to any room Ideal for fresh blooms or dried stems, thanks to a watertight interior Soft matte finish complements both rustic and modern decor",
+      "url": "/products/handcrafted-ceramic-vase-in-sand-glaze",
+      "available": true,
+      "price": 7900,
+      "price_max": 7900,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/d4b6605a7d77cdf9d7b597d79a4d7e1a.png?v=14590625",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vase In Sand Glaze"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b8fed43b-afa6-411d-b384-c969a3ce3bce.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vase In Sand Glaze, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/69823040-a2d0-4751-bfa3-79eb7037ba36.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vase In Sand Glaze in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4481,
+      "handle": "handcrafted-ceramic-vessel",
+      "title": "Handcrafted Ceramic Vessel",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "A bespoke handcrafted ceramic vessel, presented with soft, even lighting and a subtle grounding shadow. Its neutral color palette and tactile finish make it a versatile addition to any decor.",
+      "url": "/products/handcrafted-ceramic-vessel",
+      "available": true,
+      "price": 12500,
+      "price_max": 12500,
+      "compare_at_price": 16250,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/d7c4e34b96fe818048da1bb3db8e2ccc.png?v=13724432",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vessel"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/3ef2a582-da7e-49cf-8145-733edaf6bbe6.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vessel, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/0a71f488-c427-445a-9aa0-acbbdd87c5e1.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Handcrafted Ceramic Vessel in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4495,
+      "handle": "minimalist-storage-console-in-weathered-oak-finish",
+      "title": "Minimalist Storage Console in Weathered Oak Finish",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "A study in restraint, this storage console showcases weathered oak’s tactile richness against a crisp minimalist form. Clean lines conceal generous storage—inviting order and calm with every softly sliding drawer. Weathered oak finish brings subtle texture and visual depth Ample interior space keeps essentials organized but out of sight Slim profile sits elegantly in entryways, living rooms, or bedrooms",
+      "url": "/products/minimalist-storage-console-in-weathered-oak-finish",
+      "available": true,
+      "price": 119000,
+      "price_max": 119000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/6981fba253410e7dfd04624c2c2b61ed.png?v=14775247",
+          "width": 768,
+          "height": 1344,
+          "alt": "Minimalist Storage Console in Weathered Oak Finish"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/bcfd2d64-e45d-42af-bc66-50fe2c5f70b6.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Minimalist Storage Console in Weathered Oak Finish, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/90dadab9-7805-497a-954a-fd80afc17e66.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Minimalist Storage Console in Weathered Oak Finish in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4493,
+      "handle": "minimalist-wooden-cabinet",
+      "title": "Minimalist Wooden Cabinet",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "A minimalist wooden cabinet with smooth lines and natural wood tones. This piece is designed to be a bold statement in any room.",
+      "url": "/products/minimalist-wooden-cabinet",
+      "available": true,
+      "price": 45000,
+      "price_max": 45000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/f90391f03562f7c7652f09743f597280.png?v=13112941",
+          "width": 768,
+          "height": 1344,
+          "alt": "Minimalist Wooden Cabinet"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b9ba6491-d4e5-42e5-a936-2fb38db3c56a.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Minimalist Wooden Cabinet, another angle"
+        }
+      ]
+    },
+    {
+      "id": 4482,
+      "handle": "modular-taupe-oak-sofa",
+      "title": "Modular taupe oak sofa",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "Sink into supportive comfort with our modular taupe oak sofa—crafted for flexible living and inviting gatherings. Rich taupe upholstery feels velvety and soft, warming up your space visually and physically Precision-cut oak frame offers sturdy structure yet gentle, rounded edges for a relaxed look Modular units let you adapt the shape to fit your room, whether cozy or spacious",
+      "url": "/products/modular-taupe-oak-sofa",
+      "available": true,
+      "price": 129500,
+      "price_max": 129500,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/bedfa519444b99ed1a25e9964df926b5.png?v=14996395",
+          "width": 768,
+          "height": 1344,
+          "alt": "Modular taupe oak sofa"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/1284c3c9-bd59-4992-908a-be7d0582045d.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Modular taupe oak sofa, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/30d322ab-e210-49be-aad8-f3e38377d2a8.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Modular taupe oak sofa in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4492,
+      "handle": "neutral-linen-bedding-set",
+      "title": "Neutral Linen Bedding Set",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "A neutral linen bedding set featuring soft, natural folds and a tactile matte finish. This set is designed to provide a calming and sophisticated aesthetic to any bedroom.",
+      "url": "/products/neutral-linen-bedding-set",
+      "available": true,
+      "price": 19999,
+      "price_max": 19999,
+      "compare_at_price": 25999,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/98a11e80f45f6f3febf033dd97947329.png?v=13710739",
+          "width": 768,
+          "height": 1344,
+          "alt": "Neutral Linen Bedding Set"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/07b2c88c-22fa-400c-93cb-1e2c5c622170.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Neutral Linen Bedding Set, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/5c560fd0-da2a-41c5-bed7-71ddcbe2ffe9.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Neutral Linen Bedding Set in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4478,
+      "handle": "oak-timber-dining-chair",
+      "title": "Oak Timber Dining Chair",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "Gather around the table with the comfort and grounded presence of solid oak beneath you. Hand-finished timber reveals natural grain and rustic knots Subtle contemporary lines keep the silhouette clean and versatile Sturdy joinery promises support for everyday family meals",
+      "url": "/products/oak-timber-dining-chair",
+      "available": true,
+      "price": 22900,
+      "price_max": 22900,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/84f63d4c45d374db7127017ec407884a.png?v=15032298",
+          "width": 768,
+          "height": 1344,
+          "alt": "Oak Timber Dining Chair"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/de87c379-0b43-4940-9bac-345c37a344cb.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Oak Timber Dining Chair, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b1635754-1019-4376-9759-efd3856e99ba.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Oak Timber Dining Chair in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4491,
+      "handle": "parure-en-lin-lave-creme-avoine",
+      "title": "Oat Cream washed linen bedding set",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "Dive into the soft and airy sensation of washed linen, which wraps your night in natural and authentic comfort. Breathable and supple washed linen for balanced warmth all year round Oat cream shade, luminous and soothing, for a welcoming bedroom Delicate finish and reusable textile bag packaging, perfect for gifting or storage",
+      "url": "/products/parure-en-lin-lave-creme-avoine",
+      "available": true,
+      "price": 24900,
+      "price_max": 24900,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/96c21f8c12cdf86085f23579ac849431.png?v=14677269",
+          "width": 768,
+          "height": 1344,
+          "alt": "Oat Cream washed linen bedding set"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/82aac4f1-4788-4837-9bc8-2debf5ef1de2.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Oat Cream washed linen bedding set, another angle"
+        }
+      ]
+    },
+    {
+      "id": 4486,
+      "handle": "olive-brown-wool-blend-rug",
+      "title": "Olive Brown Wool Blend Rug",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "This olive brown rug weaves together depth and subtlety—perfect for those who appreciate understated luxury. The blend of natural fibers lends an organic tactility that quietly elevates any room. Wool-rich blend offers resilience with delicate variation in tone and touch Earthy olive brown grounds minimalist or layered spaces alike Handcrafted finish reveals the artistry in every edge and curve",
+      "url": "/products/olive-brown-wool-blend-rug",
+      "available": true,
+      "price": 115000,
+      "price_max": 115000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/e41d6b9d1fa56875dbc3b1ed50fdc0b7.png?v=14816316",
+          "width": 768,
+          "height": 1344,
+          "alt": "Olive Brown Wool Blend Rug"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/946ccd2a-7880-4328-a861-edd892b7f9e9.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Olive Brown Wool Blend Rug, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/7ab98ef1-855d-4d7f-88b3-1a47577d98cf.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Olive Brown Wool Blend Rug in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4502,
+      "handle": "bolso-tote-lona-organica",
+      "title": "Organic canvas tote bag",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "Carry everything you need with style and ecological awareness thanks to this organic canvas tote bag. It resists daily use and maintains its shape even with heavy loads. The wide handles are comfortable on the shoulder, avoiding discomfort on long trips. Interior zippered pocket to protect keys and small items.",
+      "url": "/products/bolso-tote-lona-organica",
+      "available": true,
+      "price": 3600,
+      "price_max": 3600,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/df8667df253ddbb6066b0ddf46b88c6a.png?v=14989649",
+          "width": 768,
+          "height": 1344,
+          "alt": "Organic canvas tote bag"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/0450ae60-e310-412a-8136-babeae91165d.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Organic canvas tote bag, another angle"
+        }
+      ]
+    },
+    {
+      "id": 4498,
+      "handle": "private-studio-suite-with-designer-desk",
+      "title": "Private Studio Suite With Designer Desk",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "Experience the calm focus of a dedicated workspace designed to nurture your best ideas. Secluded suite ensures privacy for deep work and creative flow Ergonomic desk and sculptural accent chair encourage comfort through long sessions Thoughtfully arranged lighting and natural materials foster a restorative atmosphere",
+      "url": "/products/private-studio-suite-with-designer-desk",
+      "available": true,
+      "price": 42500,
+      "price_max": 42500,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/18d77e42b47e6295cb176be22c28aa16.png?v=14790217",
+          "width": 768,
+          "height": 1344,
+          "alt": "Private Studio Suite With Designer Desk"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/281170bc-2079-4d5d-9989-109ff2fe923a.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Private Studio Suite With Designer Desk, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/e21315b8-8ebc-4438-884e-9bdc71e67db7.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Private Studio Suite With Designer Desk in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4496,
+      "handle": "round-taupe-frame-mirror",
+      "title": "Round Taupe Frame Mirror",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "The gentle round shape paired with a muted taupe frame supports a sense of calm, offering both function and understated artistry. Soft matte finish blends effortlessly into minimalist palettes Slim profile keeps your wall feeling open and balanced True-glass clarity enhances natural light for an airy atmosphere",
+      "url": "/products/round-taupe-frame-mirror",
+      "available": true,
+      "price": 21000,
+      "price_max": 21000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/033816753966c290c92d9bb8e1b1be0b.png?v=14696221",
+          "width": 768,
+          "height": 1344,
+          "alt": "Round Taupe Frame Mirror"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/5acaeac2-23cd-46f2-a92c-5ae228bc653d.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Round Taupe Frame Mirror, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/464f1fec-059e-4453-a05b-d6de6bec1f26.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Round Taupe Frame Mirror in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4503,
+      "handle": "saddle-brown-wooden-cabinet",
+      "title": "Saddle Brown Wooden Cabinet",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "A sleek wooden cabinet in a Saddle Brown hue, featuring an elegant design and practical functionality. Soft, even illumination highlights its smooth finish, with a subtle shadow grounding the piece.",
+      "url": "/products/saddle-brown-wooden-cabinet",
+      "available": true,
+      "price": 34999,
+      "price_max": 34999,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/5016ea656da815baa270a56cff5e2700.png?v=13220481",
+          "width": 768,
+          "height": 1344,
+          "alt": "Saddle Brown Wooden Cabinet"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b3fd5c50-5957-4fe6-bd2b-a957246ad5db.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Saddle Brown Wooden Cabinet, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/46f17075-7a7f-446a-8916-1cdd912cdc85.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Saddle Brown Wooden Cabinet in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4488,
+      "handle": "smoked-bronze-floor-lamp-with-minimalist-stem",
+      "title": "Smoked Bronze Floor Lamp With Minimalist Stem",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "A slender column of smoked bronze rises unobtrusively, casting a gentle pool of light that soothes and calms. The minimalist stem and weighted base evoke quiet confidence in every detail. Warm metallic finish softly diffuses light for tranquil evenings Discrete inline dimmer tailors ambience to mood and hour Streamlined silhouette pairs effortlessly with both modern and classic interiors",
+      "url": "/products/smoked-bronze-floor-lamp-with-minimalist-stem",
+      "available": true,
+      "price": 115000,
+      "price_max": 115000,
+      "compare_at_price": 149500,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/b3f5241534b5bdbfc628ba43e02d13e6.png?v=15000187",
+          "width": 768,
+          "height": 1344,
+          "alt": "Smoked Bronze Floor Lamp With Minimalist Stem"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/bc825c90-301b-4d62-a427-bb3cf2d22e28.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Smoked Bronze Floor Lamp With Minimalist Stem, another angle"
+        }
+      ]
+    },
+    {
+      "id": 4479,
+      "handle": "solid-wood-dining-chair-in-beige",
+      "title": "Solid Wood Dining Chair in Beige",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "A refined solid wood dining chair in a neutral beige finish. Its elegant design and natural wood grain are highlighted by soft, even lighting.",
+      "url": "/products/solid-wood-dining-chair-in-beige",
+      "available": true,
+      "price": 24999,
+      "price_max": 24999,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/e8384b13e711997a73bd939bf0ef3b9a.png?v=12858985",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Dining Chair in Beige"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/08493ff4-e6a0-4204-aa80-2c2fd44207f9.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Dining Chair in Beige, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/4405ff2a-7cb4-4075-a1ca-0aff5bc8e806.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Dining Chair in Beige in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4499,
+      "handle": "solid-wood-modular-desk",
+      "title": "Solid Wood Modular Desk",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "Designed to anchor your workspace with warmth, this modular desk brings Moroccan craftsmanship into the rhythms of city living. Solid wood construction offers a tactile, grounded feel for daily focus Customizable sections adapt easily to changing layouts or storage needs Smooth, hand-finished surfaces invite you to settle in and stay awhile",
+      "url": "/products/solid-wood-modular-desk",
+      "available": true,
+      "price": 29900,
+      "price_max": 29900,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/63b4c4af844f436829e0443d74ad12cb.png?v=14656523",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Modular Desk"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b15dfb20-ce92-4bce-aebf-546bb7021ec8.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Modular Desk, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/926e6443-9eb7-41b5-be7b-6bbb751fbc8d.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid Wood Modular Desk in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4494,
+      "handle": "base-modulare-in-noce-massello",
+      "title": "Solid walnut modular base",
+      "vendor": "Haven & Hearth",
+      "type": "Restful Sanctuaries",
+      "description": "The solid walnut modular base enhances any room with the warmth of its natural grain and the flexibility of a custom design. Customize the layout thanks to the modular components Surface smooth to the touch that highlights the craftsmanship Robust and durable material, ideal for elegant daily use",
+      "url": "/products/base-modulare-in-noce-massello",
+      "available": true,
+      "price": 495000,
+      "price_max": 495000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/fe94a65ec7adacd0d2d747302f3cbf6c.png?v=14826707",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid walnut modular base"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/e1875eae-c37e-4779-b1a7-6848925f6831.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid walnut modular base, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/f0697ba7-dae6-4a4e-87d4-5d494d64c8f0.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Solid walnut modular base in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4501,
+      "handle": "stone-gray-storage-unit",
+      "title": "Stone Gray Storage Unit",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "A modern storage unit in a stone gray finish, designed to complement any decor. Its clean lines and visible wood grain highlight exceptional craftsmanship.",
+      "url": "/products/stone-gray-storage-unit",
+      "available": true,
+      "price": 49999,
+      "price_max": 49999,
+      "compare_at_price": 64999,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/0a3fbce4892a19e7907f4cc301b24182.png?v=13095549",
+          "width": 768,
+          "height": 1344,
+          "alt": "Stone Gray Storage Unit"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/96c498bd-d07a-47c6-a31f-25934888318a.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Stone Gray Storage Unit, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/4e9ec1b6-4548-4fc2-bedf-55b1685bb783.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Stone Gray Storage Unit in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4476,
+      "handle": "teak-wood-dining-table",
+      "title": "Teak Wood Dining Table",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "A high-end dining table crafted from luxurious teak wood, featuring a sleek design and sophisticated craftsmanship. Its elegant form is presented with soft, shadowless lighting on a neutral background.",
+      "url": "/products/teak-wood-dining-table",
+      "available": true,
+      "price": 120000,
+      "price_max": 120000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/0cfcd9c5e63f947c2185e76dd0579f27.png?v=12728093",
+          "width": 768,
+          "height": 1344,
+          "alt": "Teak Wood Dining Table"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/b47f9688-0548-4bfd-a48d-7c57d03a28f4.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Teak Wood Dining Table, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/ce02b08f-22b1-4170-a4c6-199f9aae9022.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Teak Wood Dining Table in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4483,
+      "handle": "walnut-brown-modular-sofa",
+      "title": "Walnut Brown Modular Sofa",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "A modular sofa crafted from sustainable materials in a rich walnut brown hue. Its design highlights the natural wood grain and fabric texture, making it a versatile centerpiece for any living space.",
+      "url": "/products/walnut-brown-modular-sofa",
+      "available": true,
+      "price": 189999,
+      "price_max": 189999,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/d03bb3a1b25aff831e8027b09823498e.png?v=13006792",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Brown Modular Sofa"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/d9340c55-c065-4524-a3cf-76613ec27f1f.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Brown Modular Sofa, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/8e52ef4d-cd33-4abc-85bb-8040ae3c3f15.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Brown Modular Sofa in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4500,
+      "handle": "walnut-executive-desk-with-metal-accents",
+      "title": "Walnut Executive Desk With Metal Accents",
+      "vendor": "Haven & Hearth",
+      "type": "Refined Work Environments",
+      "description": "This desk anchors your office with quiet authority, combining rich walnut grain and subtle metal detailing for an inspiring, grounded workspace. A generous tabletop welcomes your creative flow while integrated cable management keeps distractions at bay. Every line and finish is considered—inviting you to settle in and focus.",
+      "url": "/products/walnut-executive-desk-with-metal-accents",
+      "available": true,
+      "price": 119500,
+      "price_max": 119500,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/2d1f91b1cbf9f69a8ada15bb277b71c5.png?v=14975756",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Executive Desk With Metal Accents"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/bbc89a82-75cf-4296-8bcc-0b3403b14f91.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Executive Desk With Metal Accents, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/57c43c01-b411-4c0a-8182-55ef71670c92.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Executive Desk With Metal Accents in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4489,
+      "handle": "walnut-wood-floor-lamp",
+      "title": "Walnut Wood Floor Lamp",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "A minimalist floor lamp crafted from rich walnut wood, showcasing a sleek design and elegant lines. Its sculptural form is highlighted by soft, shadowless illumination, making it a modern addition to any space.",
+      "url": "/products/walnut-wood-floor-lamp",
+      "available": true,
+      "price": 17999,
+      "price_max": 17999,
+      "compare_at_price": 23399,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/aed0dfdf45df9df7db182cd8a9503a16.png?v=13043595",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Wood Floor Lamp"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/9d29a3e8-bba3-439f-9f66-13cc8c65d32f.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Wood Floor Lamp, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/bf76e951-2569-4cb7-a558-5d698f619507.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut Wood Floor Lamp in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4474,
+      "handle": "walnut-dining-table-with-sculpted-base",
+      "title": "Walnut dining table with sculpted base",
+      "vendor": "Haven & Hearth",
+      "type": "The Communal Hearth",
+      "description": "The walnut dining table invites conversation and celebration with its rich grain and striking sculpted base. Each curve is shaped by hand, offering timeless poise for the modern host. Hand-selected walnut yields deep, organic tones that grow more lustrous over time Sculpted pedestal supports create visual balance and generous legroom Bespoke velvet-lined packaging ensures pristine arrival and a sense of occasion",
+      "url": "/products/walnut-dining-table-with-sculpted-base",
+      "available": true,
+      "price": 1780000,
+      "price_max": 1780000,
+      "compare_at_price": null,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/6b24e0677f68d2355c35f1a0e5b06189.png?v=14891009",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut dining table with sculpted base"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/ed7e522f-b647-4bfa-95c4-7e646ef20b86.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut dining table with sculpted base, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/2d49bb80-b647-4efd-bc34-2e0c3be210f1.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Walnut dining table with sculpted base in a room setting"
+        }
+      ]
+    },
+    {
+      "id": 4487,
+      "handle": "warm-sand-new-zealand-wool-runner",
+      "title": "Warm Sand New Zealand Wool Runner",
+      "vendor": "Haven & Hearth",
+      "type": "Quiet Living Spaces",
+      "description": "Step softly into serenity with this warm sand runner. Each strand of New Zealand wool is hand-spun, carrying the tactile comfort of earth-warmed stone beneath bare feet. Naturally resilient wool offers enduring shape and texture The slender silhouette quietly defines corridors or bedside spaces Subtle tonal shifts evoke gentle dune landscapes",
+      "url": "/products/warm-sand-new-zealand-wool-runner",
+      "available": true,
+      "price": 140000,
+      "price_max": 140000,
+      "compare_at_price": 182000,
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/c3626f7ab43eb81034a3d52eccb1d421.png?v=14893977",
+          "width": 768,
+          "height": 1344,
+          "alt": "Warm Sand New Zealand Wool Runner"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/e4507564-a6da-4e80-9fcc-8bc3062ae78f.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Warm Sand New Zealand Wool Runner, another angle"
+        },
+        {
+          "src": "https://cdn.shopify.com/mock-shop-production-media/furniture/2dc8737d-8e6b-4cc0-877a-10565fd5438c.png",
+          "width": 768,
+          "height": 1344,
+          "alt": "Warm Sand New Zealand Wool Runner in a room setting"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "handle": "the-communal-hearth",
+      "title": "The Communal Hearth",
+      "description": "Gather around these dining pieces featuring an earthy neutral palette, serene minimalist mood, and organic wood material language.",
+      "url": "/collections/the-communal-hearth",
+      "image": {
+        "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/6b24e0677f68d2355c35f1a0e5b06189.png?v=14891009",
+        "width": 768,
+        "height": 1344,
+        "alt": "The Communal Hearth"
+      },
+      "products_count": 8
+    },
+    {
+      "handle": "quiet-living-spaces",
+      "title": "Quiet Living Spaces",
+      "description": "Relax in comfort with seating defined by an earthy neutral palette, serene minimalist mood, and organic wood material language.",
+      "url": "/collections/quiet-living-spaces",
+      "image": {
+        "src": "https://cdn.shopify.com/s/files/1/0926/4031/3366/files/bedfa519444b99ed1a25e9964df926b5.png?v=14996395",
+        "width": 768,
+        "height": 1344,
+        "alt": "Quiet Living Spaces"
+      },
+      "products_count": 8
+    },
+    {
+      "handle": "restful-sanctuaries",
+      "title": "Restful Sanctuaries",
+      "description": "Create a peaceful bedroom retreat using an earthy neutral palette, serene minimalist mood, and organic wood material language.",
+      "url": "/collections/restful-sanctuaries",
+      "image": {
+        "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/5532a61ed5dd6e68f96134688410434f.png?v=14802144",
+        "width": 768,
+        "height": 1344,
+        "alt": "Restful Sanctuaries"
+      },
+      "products_count": 8
+    },
+    {
+      "handle": "refined-work-environments",
+      "title": "Refined Work Environments",
+      "description": "Focus your mind with office essentials that embody an earthy neutral palette, serene minimalist mood, and organic wood material language.",
+      "url": "/collections/refined-work-environments",
+      "image": {
+        "src": "https://cdn.shopify.com/s/files/1/0926/5994/1398/files/18d77e42b47e6295cb176be22c28aa16.png?v=14790217",
+        "width": 768,
+        "height": 1344,
+        "alt": "Refined Work Environments"
+      },
+      "products_count": 6
+    }
+  ],
+  "fetchedAt": "2026-12-18T07:31:54.261Z"
+}

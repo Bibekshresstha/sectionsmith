@@ -1,0 +1,305 @@
+{%- comment -%}
+  Sectionsmith: Countdown bar
+  An announcement bar that counts down to a date and time in the store's chosen timezone,
+  then hides itself or shows an "ended" message. Without JavaScript it shows the end date
+  as text. The ticking digits sit in role="timer" (not announced every second); a summary
+  label updated once a minute is what screen readers hear.
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign end_date = section.settings.end_date | strip
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign ended_by_date = false
+  if end_date != blank and end_date < today
+    assign ended_by_date = true
+  endif
+  assign end_date_label = end_date | date: '%B %-d, %Y'
+  assign hide_now = false
+  if ended_by_date and section.settings.after_end == 'hide'
+    assign hide_now = true
+  endif
+-%}
+
+{%- capture unit_labels -%}
+  {"day":[{{ 'sectionsmith.countdown.day' | t | json }},{{ 'sectionsmith.countdown.days' | t | json }}],"hour":[{{ 'sectionsmith.countdown.hour' | t | json }},{{ 'sectionsmith.countdown.hours' | t | json }}],"minute":[{{ 'sectionsmith.countdown.minute' | t | json }},{{ 'sectionsmith.countdown.minutes' | t | json }}],"lead":{{ 'sectionsmith.countdown.ends_in' | t | json }}}
+{%- endcapture -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-countdown {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+  }
+{%- endstyle -%}
+
+{%- if hide_now -%}
+  {%- if request.design_mode -%}
+    <div class="ss-section ss-countdown color-{{ scheme }}">
+      <p class="ss-editor-notice">{{ 'sectionsmith.countdown.editor_ended' | t: date: end_date_label }}</p>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  <ss-countdown
+    class="ss-section ss-countdown ss-countdown--{{ section.settings.alignment }} color-{{ scheme }}"
+    role="region"
+    aria-label="{{ 'sectionsmith.countdown.region_label' | t }}"
+    data-end-date="{{ end_date | escape }}"
+    data-end-time="{{ section.settings.end_time | strip | escape }}"
+    data-timezone="{{ section.settings.timezone }}"
+    data-show-seconds="{{ section.settings.show_seconds }}"
+    data-after-end="{{ section.settings.after_end }}"
+    data-ended-message="{{ section.settings.ended_message | escape }}"
+    data-dismiss-key="ss-countdown:{{ section.id }}:{{ end_date | escape }}"
+    data-labels="{{ unit_labels | strip | escape }}"
+  >
+    <div class="ss-container ss-countdown__inner">
+      <p class="ss-countdown__message">
+        {%- if ended_by_date -%}
+          {{ section.settings.ended_message | escape }}
+        {%- else -%}
+          {{ section.settings.message }}
+        {%- endif -%}
+      </p>
+
+      {%- if end_date != blank and ended_by_date == false -%}
+        <div class="ss-countdown__when">
+          <p class="ss-countdown__timer" role="timer" aria-atomic="true">
+            <span class="ss-countdown__lead" aria-hidden="true">{{ 'sectionsmith.countdown.ends_in' | t }}</span>
+            <span class="ss-countdown__digits" aria-hidden="true">
+              <span class="ss-countdown__part"><span data-unit="days">00</span>{{ 'sectionsmith.countdown.days_short' | t }}</span>
+              <span class="ss-countdown__part"><span data-unit="hours">00</span>{{ 'sectionsmith.countdown.hours_short' | t }}</span>
+              <span class="ss-countdown__part"><span data-unit="minutes">00</span>{{ 'sectionsmith.countdown.minutes_short' | t }}</span>
+              {%- if section.settings.show_seconds -%}
+                <span class="ss-countdown__part"><span data-unit="seconds">00</span>{{ 'sectionsmith.countdown.seconds_short' | t }}</span>
+              {%- endif -%}
+            </span>
+            <span class="ss-countdown__spoken ss-visually-hidden"></span>
+          </p>
+          <p class="ss-countdown__fallback">
+            {{- 'sectionsmith.countdown.ends_on' | t: date: end_date_label -}}
+          </p>
+        </div>
+      {%- elsif end_date == blank and request.design_mode -%}
+        <p class="ss-countdown__fallback">{{ 'sectionsmith.countdown.editor_no_date' | t }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.link_label != blank and ended_by_date == false -%}
+        <a class="ss-link ss-countdown__link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.dismissible -%}
+      <button type="button" class="ss-icon-button ss-countdown__close" aria-label="{{ 'sectionsmith.countdown.close' | t }}">
+        {%- render 'ss-icon', name: 'close' -%}
+      </button>
+    {%- endif -%}
+  </ss-countdown>
+  <script src="{{ 'ss-countdown.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .ss-countdown {
+    position: relative;
+    display: block;
+    font-size: 0.9375em;
+  }
+
+  .ss-countdown[hidden] { display: none; }
+
+  .ss-countdown__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 20px;
+    min-height: 48px;
+    padding-block: 10px;
+    text-align: center;
+  }
+
+  .ss-countdown--left .ss-countdown__inner { justify-content: flex-start; text-align: start; }
+
+  .ss-countdown:has(.ss-countdown__close) .ss-countdown__inner { padding-inline: 64px; }
+
+  .ss-countdown__message { margin: 0; font-weight: 500; }
+  .ss-countdown__message p { display: inline; margin: 0; }
+
+  /* Timer and text fallback share one cell, so the bar keeps its size when the script starts. */
+  .ss-countdown__when {
+    display: inline-grid;
+    justify-items: center;
+  }
+
+  .ss-countdown--left .ss-countdown__when { justify-items: start; }
+
+  .ss-countdown__timer,
+  .ss-countdown__fallback { grid-area: 1 / 1; }
+
+  .ss-countdown__timer {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    visibility: hidden;
+  }
+
+  ss-countdown[data-ready] .ss-countdown__timer { visibility: visible; }
+  ss-countdown[data-ready] .ss-countdown__fallback { visibility: hidden; }
+
+  .ss-countdown__lead { color: var(--ss-muted); }
+
+  .ss-countdown__digits {
+    display: inline-flex;
+    gap: 6px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ss-countdown__part {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--ss-fg, #000) 12%, transparent);
+  }
+
+  .ss-countdown__fallback { margin: 0; color: var(--ss-muted); }
+
+  /* Section CSS loads before ss-base.css, so overrides of base classes need the extra class. */
+  .ss-countdown .ss-countdown__close {
+    position: absolute;
+    top: 50%;
+    right: clamp(8px, 2vw, 20px);
+    width: 40px;
+    height: 40px;
+    border-color: transparent;
+    transform: translateY(-50%);
+  }
+
+  .ss-countdown .ss-countdown__close:hover { border-color: currentColor; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Countdown bar",
+  "tag": "section",
+  "class": "ss-countdown-bar-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "message",
+      "label": "Message",
+      "default": "Winter sale: <b>20% off</b> solid oak"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Shop the sale",
+      "info": "Leave empty to hide the link."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "placeholder": "2027-01-31",
+      "info": "Year-month-day, for example 2027-01-31."
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "default": "23:59",
+      "info": "24-hour clock, for example 09:00 or 23:59."
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "Timezone",
+      "options": [
+        { "value": "America/Los_Angeles", "label": "Pacific (Los Angeles, Vancouver)" },
+        { "value": "America/Denver", "label": "Mountain (Denver, Calgary)" },
+        { "value": "America/Chicago", "label": "Central (Chicago, Winnipeg)" },
+        { "value": "America/New_York", "label": "Eastern (New York, Toronto)" },
+        { "value": "Europe/London", "label": "UK (London)" },
+        { "value": "Europe/Paris", "label": "Central Europe (Paris, Berlin)" },
+        { "value": "Australia/Perth", "label": "Western Australia (Perth)" },
+        { "value": "Australia/Sydney", "label": "Eastern Australia (Sydney, Melbourne)" },
+        { "value": "Pacific/Auckland", "label": "New Zealand (Auckland)" },
+        { "value": "UTC", "label": "UTC" }
+      ],
+      "default": "America/New_York",
+      "info": "Daylight saving time is handled for you."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seconds",
+      "label": "Show seconds",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "after_end",
+      "label": "When the countdown ends",
+      "options": [
+        { "value": "hide", "label": "Hide the bar" },
+        { "value": "message", "label": "Show a message" }
+      ],
+      "default": "hide"
+    },
+    {
+      "type": "text",
+      "id": "ended_message",
+      "label": "Message after the end",
+      "default": "The winter sale has ended. Thank you for shopping with us.",
+      "visible_if": "{{ section.settings.after_end == 'message' }}"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Let visitors close the bar",
+      "default": true,
+      "info": "Closed bars stay hidden until the visitor's next session."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown bar"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["*"],
+    "groups": ["header"]
+  }
+}
+{% endschema %}

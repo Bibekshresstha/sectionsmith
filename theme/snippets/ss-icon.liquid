@@ -1,0 +1,22 @@
+{%- doc -%}
+  Inline SVG icon. Always decorative (aria-hidden): give the parent control its name.
+
+  @param {string} name - check, cross, minus, arrow-left, arrow-right, pause, play, close, plus.
+  @param {string} [class] - Extra class for the svg.
+
+  @example
+  {% render 'ss-icon', name: 'arrow-right' %}
+{%- enddoc -%}
+<svg class="ss-icon {{ class }}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'check' -%}<path d="M4 10.5l3.75 3.75L16 6"/>
+    {%- when 'cross' -%}<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>
+    {%- when 'minus' -%}<path d="M5 10h10"/>
+    {%- when 'arrow-left' -%}<path d="M16 10H4M9 5l-5 5 5 5"/>
+    {%- when 'arrow-right' -%}<path d="M4 10h12M11 5l5 5-5 5"/>
+    {%- when 'pause' -%}<path d="M7.5 5v10M12.5 5v10"/>
+    {%- when 'play' -%}<path d="M7 5l8 5-8 5z" fill="currentColor"/>
+    {%- when 'close' -%}<path d="M6 6l8 8M14 6l-8 8"/>
+    {%- when 'plus' -%}<path d="M10 4.5v11M4.5 10h11"/>
+  {%- endcase -%}
+</svg>

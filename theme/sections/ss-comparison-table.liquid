@@ -1,0 +1,389 @@
+{%- comment -%}
+  Sectionsmith: Comparison table
+  "Us vs them" as a real <table>: column and row headers are announced with every cell,
+  ticks and crosses carry hidden text, and on small screens the table scrolls inside a
+  labelled, keyboard-focusable region with the feature column pinned.
+  Per-cell text fields only appear in the editor when "Text" is picked (visible_if).
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign heading_id = 'SsTableHeading-' | append: section.id
+  assign us_label = section.settings.us_label | default: shop.name
+  assign show_second = false
+  if section.settings.columns == '3'
+    assign show_second = true
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-table-section {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+    --ss-table-pad-top: {{ section.settings.padding_top }}px;
+    --ss-table-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="ss-section ss-table-section{% if section.settings.highlight_us %} ss-table-section--highlight{% endif %} color-{{ scheme }}">
+  <div class="ss-container ss-table-section__inner">
+    <div class="ss-table-section__header ss-text-{{ section.settings.text_alignment }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ss-heading ss-heading--l" id="{{ heading_id }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="ss-rte ss-table-section__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div
+      class="ss-table-scroll"
+      role="region"
+      tabindex="0"
+      {% if section.settings.heading != blank %}aria-labelledby="{{ heading_id }}"{% else %}aria-label="{{ 'sectionsmith.comparison_table.label' | t }}"{% endif %}
+    >
+      <table class="ss-table{% if show_second %} ss-table--3{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <caption class="ss-visually-hidden">{{ section.settings.heading | escape }}</caption>
+        {%- endif -%}
+        <thead>
+          <tr>
+            <td class="ss-table__corner"></td>
+            <th scope="col" class="ss-table__us">{{ us_label | escape }}</th>
+            <th scope="col">{{ section.settings.them_1_label | escape }}</th>
+            {%- if show_second -%}
+              <th scope="col">{{ section.settings.them_2_label | escape }}</th>
+            {%- endif -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.feature | escape }}</th>
+              <td class="ss-table__us">{% render 'ss-table-cell', value: block.settings.us_value, text: block.settings.us_text %}</td>
+              <td>{% render 'ss-table-cell', value: block.settings.them_1_value, text: block.settings.them_1_text %}</td>
+              {%- if show_second -%}
+                <td>{% render 'ss-table-cell', value: block.settings.them_2_value, text: block.settings.them_2_text %}</td>
+              {%- endif -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="ss-table-section__footnote">{{ section.settings.footnote | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .ss-table-section {
+    padding-block: var(--ss-table-pad-top, 64px) var(--ss-table-pad-bottom, 64px);
+  }
+
+  /* Section CSS loads before ss-base.css, so overrides of base classes need the extra class. */
+  .ss-table-section .ss-table-section__inner { max-width: calc(960px + var(--ss-gutter) * 2); }
+
+  .ss-table-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+
+  .ss-table-section__text { color: var(--ss-muted); max-width: 36em; }
+  .ss-table-section__header.ss-text-center .ss-table-section__text { margin-inline: auto; }
+
+  .ss-table-scroll {
+    /* Positioned so the visually hidden "Yes/No" text stays inside the scroller. */
+    position: relative;
+    overflow-x: auto;
+    border-radius: 4px;
+  }
+
+  .ss-table-section .ss-table-scroll:focus-visible { outline-offset: 4px; }
+
+  .ss-table {
+    width: 100%;
+    min-width: 30em;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375em;
+  }
+
+  .ss-table--3 { min-width: 36em; }
+
+  .ss-table th,
+  .ss-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--ss-line);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .ss-table thead th {
+    padding-block: 20px 16px;
+    font-size: 0.9375em;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .ss-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 40%;
+    padding-inline-start: 0;
+    background: var(--ss-bg, #fff);
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .ss-table__corner { border-bottom-color: transparent; }
+
+  .ss-table-section--highlight .ss-table__us {
+    background: color-mix(in srgb, var(--ss-accent, currentColor) 9%, var(--ss-bg, #fff));
+  }
+
+  .ss-table-section--highlight thead .ss-table__us {
+    border-radius: 6px 6px 0 0;
+    color: var(--ss-accent, inherit);
+  }
+
+  .ss-table-section--highlight tbody tr:last-child .ss-table__us {
+    border-radius: 0 0 6px 6px;
+  }
+
+  .ss-table__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+  }
+
+  .ss-table__mark--yes {
+    background: var(--ss-accent, currentColor);
+    color: var(--ss-bg, #fff);
+  }
+
+  .ss-table__mark--no { color: var(--ss-muted); }
+  .ss-table__mark--partial { color: var(--ss-muted); border: 1px solid var(--ss-line); }
+  .ss-table__mark .ss-icon { width: 18px; height: 18px; }
+
+  .ss-table__text {
+    display: inline-block;
+    max-width: 12em;
+    line-height: 1.35;
+  }
+
+  .ss-table-section__footnote {
+    margin: 16px 0 0;
+    font-size: 0.8125em;
+    color: var(--ss-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "tag": "section",
+  "class": "ss-comparison-table-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How we compare"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>What you get from us, next to the usual options.</p>"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "Heading alignment",
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    {
+      "type": "text",
+      "id": "us_label",
+      "label": "Your column",
+      "info": "Leave empty to use the store name."
+    },
+    {
+      "type": "text",
+      "id": "them_1_label",
+      "label": "Second column",
+      "default": "Big-box stores"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Competitor columns",
+      "options": [
+        { "value": "2", "label": "One" },
+        { "value": "3", "label": "Two" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "text",
+      "id": "them_2_label",
+      "label": "Third column",
+      "default": "Flat-pack online",
+      "visible_if": "{{ section.settings.columns == '3' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_us",
+      "label": "Highlight your column",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote",
+      "info": "For sources or the date of the comparison."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "Feature",
+          "default": "Solid hardwood frame"
+        },
+        {
+          "type": "select",
+          "id": "us_value",
+          "label": "Your column",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "partial", "label": "Partly" },
+            { "value": "text", "label": "Text" }
+          ],
+          "default": "yes"
+        },
+        {
+          "type": "text",
+          "id": "us_text",
+          "label": "Your column text",
+          "visible_if": "{{ block.settings.us_value == 'text' }}"
+        },
+        {
+          "type": "select",
+          "id": "them_1_value",
+          "label": "Second column",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "partial", "label": "Partly" },
+            { "value": "text", "label": "Text" }
+          ],
+          "default": "no"
+        },
+        {
+          "type": "text",
+          "id": "them_1_text",
+          "label": "Second column text",
+          "visible_if": "{{ block.settings.them_1_value == 'text' }}"
+        },
+        {
+          "type": "select",
+          "id": "them_2_value",
+          "label": "Third column",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "partial", "label": "Partly" },
+            { "value": "text", "label": "Text" }
+          ],
+          "default": "no",
+          "visible_if": "{{ section.settings.columns == '3' }}"
+        },
+        {
+          "type": "text",
+          "id": "them_2_text",
+          "label": "Third column text",
+          "visible_if": "{{ section.settings.columns == '3' and block.settings.them_2_value == 'text' }}"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Comparison table",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": { "feature": "Solid hardwood frame", "us_value": "yes", "them_1_value": "partial", "them_2_value": "no" }
+        },
+        {
+          "type": "row",
+          "settings": { "feature": "Finished by hand", "us_value": "yes", "them_1_value": "no", "them_2_value": "no" }
+        },
+        {
+          "type": "row",
+          "settings": { "feature": "Delivered assembled", "us_value": "yes", "them_1_value": "text", "them_1_text": "For a fee", "them_2_value": "no" }
+        },
+        {
+          "type": "row",
+          "settings": { "feature": "Home trial", "us_value": "text", "us_text": "30 nights", "them_1_value": "no", "them_2_value": "text", "them_2_text": "14 days" }
+        },
+        {
+          "type": "row",
+          "settings": { "feature": "Frame warranty", "us_value": "text", "us_text": "10 years", "them_1_value": "text", "them_1_text": "1 year", "them_2_value": "text", "them_2_text": "90 days" }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "aside"]
+  }
+}
+{% endschema %}

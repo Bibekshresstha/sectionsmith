@@ -1,0 +1,27 @@
+node_modules/
+.next/
+dist/
+out/
+build/
+coverage/
+.vercel/
+.env
+.env.*
+!.env.example
+.team/
+test-results/
+playwright-report/
+blob-report/
+.playwright-mcp/
+*.log
+.DS_Store
+.lighthouse/
+*.tsbuildinfo
+next-env.d.ts
+.verify/
+.vercel
+.env*
+!.env.example
+# written by next dev for coding agents
+AGENTS.md
+CLAUDE.md

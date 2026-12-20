@@ -1,0 +1,398 @@
+/*
+  Landing page motion layer. Concept: a storefront is a stack of sections.
+
+  Progressive enhancement: every rule here describes a finished, static state. The only
+  "before" states come from the js-motion class, which an inline script in the layout
+  adds before first paint, and only when the visitor allows motion and isn't saving data.
+*/
+
+/* ---------- Hero headline: masked word reveal, CSS only, starts on first paint ---------- */
+
+.hero-word {
+  display: inline-block;
+}
+
+.js-motion .hero-word {
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+}
+
+.js-motion .hero-word > span {
+  display: inline-block;
+  animation: hero-word-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--d, 0) * 45ms);
+}
+
+@keyframes hero-word-in {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+
+/* ---------- Exploded page ---------- */
+
+.explode {
+  position: relative;
+  /* Clip sideways overflow here, not on the sticky viewport: overflow: clip keeps sticky working. */
+  overflow-x: clip;
+}
+
+.explode__pin {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 5rem 1.25rem;
+}
+
+.explode__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(26rem, 66svh, 44rem);
+  perspective: 2400px;
+  perspective-origin: 45% 25%;
+  overflow: clip;
+}
+
+.explode__assembly {
+  --w: clamp(8.5rem, 36vw, 20rem);
+  --rx: 56deg;
+  --rz: 12deg;
+  --tilt: 1;
+  --s: 1;
+  --seam: 1;
+  /* Where the drawing sits while exploded, and once assembled (in units of --w). */
+  --shift-x: -0.38;
+  --shift-y: -0.3;
+  --end-x: -0.3;
+  position: relative;
+  width: var(--w);
+  height: calc(var(--R) * var(--w));
+  transform-style: preserve-3d;
+  transform: translate3d(
+      calc(var(--w) * (var(--tilt) * var(--shift-x) + (1 - var(--tilt)) * var(--end-x))),
+      calc(var(--tilt) * var(--w) * var(--shift-y)),
+      0
+    )
+    scale(var(--s)) rotateX(calc(var(--tilt) * var(--rx))) rotateZ(calc(var(--tilt) * var(--rz)));
+}
+
+.explode__slab {
+  --e: 1;
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--t) * var(--w));
+  height: calc(var(--r) * var(--w));
+  transform-style: preserve-3d;
+  transform: translate3d(
+    0,
+    calc(var(--e) * var(--i) * var(--w) * 0.1),
+    calc(var(--e) * (7 - var(--i)) * var(--w) * 0.075)
+  );
+}
+
+.explode__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ss-paper);
+  outline: 1px solid rgb(236 234 226 / calc(0.3 * var(--seam)));
+  outline-offset: -1px;
+  box-shadow: 0 28px 48px -28px rgb(0 0 0 / calc(0.85 * var(--seam)));
+  backface-visibility: hidden;
+}
+
+/* Leader line and tag. The tag is turned to face the viewer (the inverse of the
+   assembly's rotation), like the callouts on an exploded technical drawing. */
+.explode__label {
+  --e: 1;
+  --lead: calc(var(--w) * 0.14);
+  position: absolute;
+  top: calc((var(--t) + var(--r) / 2) * var(--w));
+  left: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  /* Same explode offset as its slab, then turned to face the viewer. */
+  transform: translate3d(
+      0,
+      calc(var(--e) * var(--i) * var(--w) * 0.1),
+      calc(var(--e) * (7 - var(--i)) * var(--w) * 0.075)
+    )
+    rotateZ(calc(var(--tilt) * var(--rz) * -1)) rotateX(calc(var(--tilt) * var(--rx) * -1)) translateY(-50%);
+}
+
+.explode__leader {
+  position: relative;
+  width: var(--lead);
+  height: 1px;
+  background: var(--ss-line-strong);
+  transform-origin: 0 50%;
+}
+
+.explode__leader::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ss-accent);
+}
+
+.explode__tag {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px;
+  border: 1px solid var(--ss-line);
+  border-radius: 3px;
+  background: rgb(14 15 12 / 0.88);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.explode__file {
+  color: var(--ss-text);
+}
+
+.explode__size {
+  color: var(--ss-muted);
+}
+
+/* Narrow screens: drop the shared extension so the callouts fit beside the stack. */
+@media (max-width: 639px) {
+  .explode__ext {
+    display: none;
+  }
+}
+
+/* Dimension annotations, shown once the page is assembled. */
+.explode__ruler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% + 1.1rem);
+  width: 9rem;
+  opacity: 0;
+}
+
+.explode__ruler-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--ss-line-strong);
+  transform-origin: 50% 0;
+}
+
+.explode__tick {
+  position: absolute;
+  top: calc(var(--t) * var(--w));
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--ss-line-strong);
+}
+
+.explode__tick-label {
+  position: absolute;
+  top: calc(var(--m) * var(--w));
+  left: 12px;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--ss-muted);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.explode__width {
+  position: absolute;
+  top: -1.6rem;
+  left: 0;
+  right: 0;
+  height: 1rem;
+  opacity: 0;
+}
+
+.explode__width-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ss-line-strong);
+}
+
+.explode__width-line::before,
+.explode__width-line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--ss-line-strong);
+}
+
+.explode__width-line::before {
+  left: 0;
+}
+
+.explode__width-line::after {
+  right: 0;
+}
+
+.explode__width-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding-inline: 6px;
+  background: var(--ss-canvas);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ss-muted);
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 640px) {
+  .explode__pin {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .explode__pin {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .explode__stage {
+    height: min(82svh, 46rem);
+  }
+
+  .explode__stage {
+    overflow: visible;
+  }
+
+  .explode__assembly {
+    --w: clamp(13rem, 17vw, 16.5rem);
+    --rz: 30deg;
+    --shift-x: 0.12;
+    --shift-y: -0.24;
+    --end-x: -0.1;
+  }
+
+  .explode__label {
+    --lead: calc(var(--w) * 0.2);
+  }
+
+  .explode__tag {
+    font-size: 11px;
+  }
+}
+
+/* Scroll-assembled version: the section reserves its scroll distance and the inner
+   viewport sticks, so pinning never inserts spacers or shifts layout. */
+.js-motion .explode {
+  height: 320svh;
+}
+
+.js-motion .explode__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  align-content: center;
+  padding-block: 1.5rem;
+}
+
+@media (max-width: 1023px) {
+  .js-motion .explode__pin {
+    gap: 0.75rem;
+    padding-block: 1rem;
+  }
+
+  .js-motion .explode__stage {
+    height: calc(100svh - 13rem);
+    min-height: 19rem;
+  }
+
+  .js-motion .explode__note {
+    display: none;
+  }
+}
+
+/* ---------- Gallery cards ---------- */
+
+.gallery-card {
+  perspective: 1400px;
+}
+
+.gallery-frame {
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-clip {
+  overflow: clip;
+}
+
+.gallery-clip img {
+  transform: scale(1.06);
+  transform-origin: 50% 50%;
+}
+
+.gallery-card:focus-within .gallery-frame {
+  transform: translate3d(0, -4px, 24px);
+  box-shadow:
+    0 0 0 1px rgb(141 209 139 / 0.55),
+    0 24px 40px -26px rgb(0 0 0 / 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card:hover .gallery-frame {
+    transform: translate3d(0, -4px, 24px);
+    box-shadow:
+      0 0 0 1px rgb(141 209 139 / 0.55),
+      0 24px 40px -26px rgb(0 0 0 / 0.9);
+  }
+}
+
+/* ---------- Pipeline diagram ---------- */
+
+.pipeline svg text {
+  font-family: var(--font-sans);
+}
+
+.pipeline .pipeline__mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Reduced motion: static, complete drawings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .explode {
+    height: auto;
+  }
+
+  .js-motion .explode__pin {
+    position: static;
+    height: auto;
+  }
+
+  .js-motion .hero-word > span {
+    animation: none;
+  }
+
+  .gallery-frame {
+    transition: none;
+  }
+}

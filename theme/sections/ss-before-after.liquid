@@ -1,0 +1,391 @@
+{%- comment -%}
+  Sectionsmith: Before / after
+  Up to three image comparisons. The divider is a real <input type="range">, so it works
+  with arrow keys, Home/End, touch, mouse and screen readers. ss-compare.js moves the
+  divider and keeps aria-valuetext in plain words.
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign count = section.blocks.size | at_least: 1
+  case count
+    when 1
+      assign image_sizes = '(min-width: 990px) 880px, 100vw'
+    when 2
+      assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+    else
+      assign image_sizes = '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+  endcase
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-before-after {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+    --ss-compare-ratio: {{ section.settings.aspect_ratio }};
+    --ss-compare-pad-top: {{ section.settings.padding_top }}px;
+    --ss-compare-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="ss-section ss-before-after color-{{ scheme }}">
+  <div class="ss-container">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="ss-before-after__header ss-text-{{ section.settings.text_alignment }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ss-heading ss-heading--l">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="ss-rte ss-before-after__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="ss-before-after__grid ss-before-after__grid--{{ count }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign before_label = block.settings.before_label
+          if before_label == blank
+            assign before_label = 'sectionsmith.before_after.before' | t
+          endif
+          assign after_label = block.settings.after_label
+          if after_label == blank
+            assign after_label = 'sectionsmith.before_after.after' | t
+          endif
+          assign start = block.settings.start_position
+          assign after_share = 100 | minus: start
+          assign range_id = 'SsCompare-' | append: block.id
+        -%}
+        <figure class="ss-compare" {{ block.shopify_attributes }}>
+          <ss-compare
+            class="ss-compare__frame"
+            style="--ss-position: {{ start }}%;"
+            data-before="{{ before_label | escape }}"
+            data-after="{{ after_label | escape }}"
+            data-valuetext="{{ 'sectionsmith.before_after.value_text' | t: before_share: '[before]', before: before_label, after_share: '[after]', after: after_label }}"
+          >
+            <div class="ss-compare__layer ss-compare__layer--after">
+              {%- render 'ss-image', image: block.settings.after_image, sizes: image_sizes, class: 'ss-compare__image', placeholder: 'product-2' -%}
+            </div>
+            <div class="ss-compare__layer ss-compare__layer--before">
+              {%- render 'ss-image', image: block.settings.before_image, sizes: image_sizes, class: 'ss-compare__image', placeholder: 'product-1' -%}
+            </div>
+
+            {%- if section.settings.show_labels -%}
+              <span class="ss-compare__label ss-compare__label--before" aria-hidden="true">{{ before_label | escape }}</span>
+              <span class="ss-compare__label ss-compare__label--after" aria-hidden="true">{{ after_label | escape }}</span>
+            {%- endif -%}
+
+            <span class="ss-compare__handle" aria-hidden="true">
+              <span class="ss-compare__grip">
+                {%- render 'ss-icon', name: 'arrow-left' -%}
+                {%- render 'ss-icon', name: 'arrow-right' -%}
+              </span>
+            </span>
+
+            <label class="ss-visually-hidden" for="{{ range_id }}">
+              {{- 'sectionsmith.before_after.slider_label' | t: before: before_label, after: after_label -}}
+            </label>
+            <input
+              class="ss-compare__range"
+              id="{{ range_id }}"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="{{ start }}"
+              aria-valuetext="{{ 'sectionsmith.before_after.value_text' | t: before_share: start, before: before_label, after_share: after_share, after: after_label }}"
+            >
+          </ss-compare>
+          {%- if block.settings.caption != blank -%}
+            <figcaption class="ss-compare__caption">{{ block.settings.caption | escape }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+<script src="{{ 'ss-compare.js' | asset_url }}" type="module"></script>
+
+{% stylesheet %}
+  .ss-before-after {
+    padding-block: var(--ss-compare-pad-top, 64px) var(--ss-compare-pad-bottom, 64px);
+  }
+
+  .ss-before-after__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 40em;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .ss-before-after__header.ss-text-center { margin-inline: auto; }
+  .ss-before-after__text { color: var(--ss-muted); }
+
+  .ss-before-after__grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .ss-before-after__grid--1 { max-width: 880px; margin-inline: auto; }
+
+  .ss-compare { margin: 0; }
+
+  .ss-compare__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--ss-compare-ratio, 4 / 5);
+    overflow: hidden;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ss-fg, #000) 6%, var(--ss-bg, #fff));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .ss-compare__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ss-compare__layer--before {
+    clip-path: inset(0 calc(100% - var(--ss-position, 50%)) 0 0);
+  }
+
+  .ss-compare__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .ss-compare__label {
+    position: absolute;
+    top: 16px;
+    z-index: 1;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, #000 62%, transparent);
+    color: #fff;
+    font-size: 0.8125em;
+    font-weight: 600;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  .ss-compare__label--before { left: 16px; }
+  .ss-compare__label--after { right: 16px; }
+
+  .ss-compare__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ss-position, 50%);
+    z-index: 2;
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    pointer-events: none;
+  }
+
+  .ss-compare__grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #fff;
+    color: #1c1b19;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.45);
+  }
+
+  .ss-compare__grip .ss-icon { width: 16px; height: 16px; }
+
+  .ss-compare:has(.ss-compare__range:focus-visible) .ss-compare__grip {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #1c1b19;
+  }
+
+  .ss-compare__range {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .ss-compare__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 56px;
+    height: 100vh;
+  }
+
+  .ss-compare__range::-moz-range-thumb {
+    width: 56px;
+    height: 100vh;
+    border: 0;
+  }
+
+  .ss-compare__caption {
+    margin-top: 12px;
+    font-size: 0.9375em;
+    color: var(--ss-muted);
+  }
+
+  @media (min-width: 750px) {
+    .ss-before-after__grid--2,
+    .ss-before-after__grid--3 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 990px) {
+    .ss-before-after__grid--3 { grid-template-columns: repeat(3, 1fr); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Before and after",
+  "tag": "section",
+  "class": "ss-before-after-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Closed, then open"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Drag the divider, or focus it and use the arrow keys, to compare.</p>"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "Heading alignment",
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "4 / 5", "label": "Portrait (4:5)" },
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "3 / 2", "label": "Landscape (3:2)" },
+        { "value": "16 / 9", "label": "Wide (16:9)" }
+      ],
+      "default": "1 / 1",
+      "info": "Both images are cropped to this shape so they line up."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show labels on the images",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison",
+      "name": "Comparison",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "before_image",
+          "label": "Before image"
+        },
+        {
+          "type": "text",
+          "id": "before_label",
+          "label": "Before label",
+          "default": "Before"
+        },
+        {
+          "type": "image_picker",
+          "id": "after_image",
+          "label": "After image",
+          "info": "Use the same framing as the before image."
+        },
+        {
+          "type": "text",
+          "id": "after_label",
+          "label": "After label",
+          "default": "After"
+        },
+        {
+          "type": "range",
+          "id": "start_position",
+          "label": "Starting position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Before and after",
+      "blocks": [
+        { "type": "comparison" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer", "aside"]
+  }
+}
+{% endschema %}

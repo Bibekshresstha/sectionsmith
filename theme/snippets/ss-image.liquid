@@ -1,0 +1,38 @@
+{%- doc -%}
+  Responsive image with srcset, width and height (no layout shift), or a neutral
+  placeholder when no image is chosen yet, so a fresh section still looks intentional
+  in the theme editor.
+
+  @param {image} [image] - The image to show. Blank renders the placeholder.
+  @param {string} sizes - The `sizes` attribute, matched to the layout.
+  @param {string} [loading] - 'lazy' (default) or 'eager' for the first screen.
+  @param {string} [fetchpriority] - 'high' for the main hero image, otherwise 'auto'.
+  @param {string} [class] - Class for the img or placeholder svg.
+  @param {string} [alt] - Overrides the image's own alt text.
+  @param {string} [placeholder] - Placeholder illustration name, defaults to 'image'.
+
+  @example
+  {% render 'ss-image', image: section.settings.image, sizes: '100vw', loading: 'eager', fetchpriority: 'high' %}
+{%- enddoc -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign img_loading = loading | default: 'lazy'
+    assign img_priority = fetchpriority | default: 'auto'
+    assign img_alt = alt | default: image.alt
+    assign img_class = class | default: 'ss-image'
+  -%}
+  {{
+    image
+    | image_url: width: 2400
+    | image_tag:
+      widths: '360, 540, 720, 960, 1200, 1500, 1800, 2400',
+      sizes: sizes,
+      loading: img_loading,
+      fetchpriority: img_priority,
+      alt: img_alt,
+      class: img_class
+  }}
+{%- else -%}
+  {%- assign placeholder_class = class | default: 'ss-image' | append: ' ss-placeholder' -%}
+  {{ placeholder | default: 'image' | placeholder_svg_tag: placeholder_class }}
+{%- endif -%}

@@ -1,0 +1,25 @@
+{%- doc -%}
+  Prints the --ss-* color custom properties for a color scheme, for use inside a
+  `{% style %}` rule. Reads Dawn-style setting ids (text, button, button_label) and
+  falls back to Horizon-style ids (foreground, primary_button_background,
+  primary_button_text), so the pack picks up the host theme's schemes in either family.
+
+  @param {object} scheme - The color scheme returned by a `color_scheme` setting.
+
+  @example
+  {% render 'ss-scheme-vars', scheme: section.settings.color_scheme %}
+{%- enddoc -%}
+{%- liquid
+  assign s = scheme.settings
+  assign fg = s.text | default: s.foreground
+  assign button = s.button | default: s.primary_button_background | default: fg
+  assign button_label = s.button_label | default: s.primary_button_text | default: s.background
+  assign secondary_label = s.secondary_button_label | default: s.secondary_button_text | default: fg
+  assign accent = s.accent | default: s.primary | default: fg
+-%}
+{%- if s.background != blank %}--ss-bg: {{ s.background }};{% endif -%}
+{%- if fg != blank %} --ss-fg: {{ fg }};{% endif -%}
+{%- if accent != blank %} --ss-accent: {{ accent }};{% endif -%}
+{%- if button != blank %} --ss-button: {{ button }};{% endif -%}
+{%- if button_label != blank %} --ss-button-label: {{ button_label }};{% endif -%}
+{%- if secondary_label != blank %} --ss-secondary-label: {{ secondary_label }};{% endif -%}

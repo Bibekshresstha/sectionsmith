@@ -1,0 +1,369 @@
+{%- comment -%}
+  Sectionsmith: FAQ
+  Native <details>/<summary> accordion: keyboard and screen-reader support come free, and
+  `name` makes it open one answer at a time with no JavaScript. Outputs FAQPage JSON-LD
+  for the questions that have an answer.
+{%- endcomment -%}
+{{ 'ss-base.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign heading_id = 'SsFaqHeading-' | append: section.id
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ss-faq {
+    {% render 'ss-scheme-vars', scheme: scheme %}
+    --ss-faq-pad-top: {{ section.settings.padding_top }}px;
+    --ss-faq-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="ss-section ss-faq ss-faq--{{ section.settings.layout }} color-{{ scheme }}">
+  <div class="ss-container ss-faq__grid">
+    <div class="ss-faq__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ss-heading ss-heading--l" id="{{ heading_id }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="ss-rte ss-faq__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.contact_link_label != blank -%}
+        <p class="ss-faq__contact">
+          {%- if section.settings.contact_text != blank -%}
+            <span>{{ section.settings.contact_text | escape }}</span>
+          {%- endif -%}
+          <a class="ss-link" href="{{ section.settings.contact_link | default: routes.root_url }}">{{ section.settings.contact_link_label | escape }}</a>
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="ss-faq__list"{% if section.settings.heading != blank %} role="region" aria-labelledby="{{ heading_id }}"{% endif %}>
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank -%}
+          <details
+            class="ss-faq__item"
+            {% if section.settings.one_at_a_time %}name="ss-faq-{{ section.id }}"{% endif %}
+            {% if forloop.first and section.settings.open_first %}open{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary class="ss-faq__question">
+              <span class="ss-faq__question-text">{{ block.settings.question | escape }}</span>
+              <span class="ss-faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="ss-faq__answer ss-rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.output_schema -%}
+  {%- assign faq_separator = '' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {%- if block.settings.question != blank and block.settings.answer != blank -%}
+            {{- faq_separator -}}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | strip_html | strip | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ block.settings.answer | json }}
+              }
+            }
+            {%- assign faq_separator = ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% javascript %}
+  /* Theme editor only: open a question when its block is selected in the sidebar. */
+  document.addEventListener('shopify:block:select', (event) => {
+    const item = event.target;
+    if (item instanceof HTMLDetailsElement && item.classList.contains('ss-faq__item')) {
+      item.open = true;
+    }
+  });
+{% endjavascript %}
+
+{% stylesheet %}
+  .ss-faq {
+    padding-block: var(--ss-faq-pad-top, 64px) var(--ss-faq-pad-bottom, 64px);
+  }
+
+  .ss-faq__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .ss-faq--stacked .ss-faq__grid { max-width: 880px; }
+
+  .ss-faq__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: start;
+  }
+
+  .ss-faq__text { color: var(--ss-muted); max-width: 32em; }
+
+  .ss-faq__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 4px 0 0;
+    color: var(--ss-muted);
+  }
+
+  .ss-faq__contact .ss-link { color: var(--ss-fg); }
+
+  .ss-faq__list { border-top: 1px solid var(--ss-line); }
+
+  .ss-faq__item {
+    border-bottom: 1px solid var(--ss-line);
+    interpolate-size: allow-keywords;
+  }
+
+  .ss-faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 48px;
+    padding-block: 20px;
+    font-size: 1.0625em;
+    font-weight: 600;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ss-faq__question::-webkit-details-marker { display: none; }
+  .ss-faq__question:hover .ss-faq__question-text { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .ss-faq .ss-faq__question:focus-visible {
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .ss-faq__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  .ss-faq__icon::before,
+  .ss-faq__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 16px;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: currentColor;
+    transition: transform 200ms ease;
+  }
+
+  .ss-faq__icon::after { transform: rotate(90deg); }
+  .ss-faq__item[open] .ss-faq__icon::after { transform: rotate(0deg); }
+
+  .ss-faq__answer {
+    padding: 0 40px 24px 0;
+    color: var(--ss-muted);
+    max-width: 44em;
+  }
+
+  .ss-faq__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 220ms ease, content-visibility 220ms allow-discrete;
+  }
+
+  .ss-faq__item[open]::details-content { block-size: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ss-faq__item::details-content { transition: none; }
+  }
+
+  @media (min-width: 990px) {
+    .ss-faq--side .ss-faq__grid { grid-template-columns: 5fr 7fr; }
+    .ss-faq--side .ss-faq__intro { position: sticky; top: 32px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "class": "ss-faq-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions, answered"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Delivery, care and returns, in short.</p>"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "side", "label": "Heading beside questions" },
+        { "value": "stacked", "label": "Heading above questions" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "checkbox",
+      "id": "one_at_a_time",
+      "label": "Open one answer at a time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open the first answer",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Contact link"
+    },
+    {
+      "type": "text",
+      "id": "contact_text",
+      "label": "Text",
+      "default": "Still deciding?"
+    },
+    {
+      "type": "text",
+      "id": "contact_link_label",
+      "label": "Link label",
+      "default": "Ask our team",
+      "info": "Leave empty to hide the contact line."
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Search engines"
+    },
+    {
+      "type": "checkbox",
+      "id": "output_schema",
+      "label": "Add FAQ structured data",
+      "default": true,
+      "info": "Turn this off if another FAQ section on the same page already adds it."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does delivery take?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Most pieces arrive in 2 to 3 weeks. Made-to-order finishes take 6 to 8 weeks.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Most pieces arrive in 2 to 3 weeks. Made-to-order finishes take 6 to 8 weeks, and we confirm the date by email.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a piece?",
+            "answer": "<p>Yes. You have 30 days from delivery. We collect it from your home and refund you in full once it reaches us.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for an oiled finish?",
+            "answer": "<p>Wipe spills with a damp cloth. Re-oil once a year with the care kit that ships with every piece.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do you deliver outside the US?",
+            "answer": "<p>We deliver to Canada, the UK and Australia. Duties are included in the price you see at checkout.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "aside"]
+  }
+}
+{% endschema %}

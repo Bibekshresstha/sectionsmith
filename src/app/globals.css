@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+
+/*
+  Sectionsmith interface tokens.
+  Near-black canvas for the editor chrome, off-white paper for the preview frame,
+  one green accent used sparingly (focus, active state, the main action).
+  Every text color below is at least 4.5:1 on the surface it is used on.
+*/
+:root {
+  --ss-canvas: #0e0f0c;
+  --ss-panel: #15170f;
+  --ss-raised: #1c1f17;
+  --ss-sunken: #0a0b08;
+  --ss-line: #2b2f25;
+  --ss-line-strong: #41463a;
+  --ss-text: #eceae2;
+  --ss-muted: #aeb1a4;
+  --ss-faint: #92968a;
+  --ss-accent: #8dd18b;
+  --ss-accent-strong: #a6e0a3;
+  --ss-on-accent: #0e0f0c;
+  --ss-paper: #f2f0e9;
+  --ss-ink: #1b1c18;
+  --ss-ink-muted: #55574e;
+  --ss-danger: #f3a796;
+  --ss-code: #13150f;
+}
+
+@theme inline {
+  --color-canvas: var(--ss-canvas);
+  --color-panel: var(--ss-panel);
+  --color-raised: var(--ss-raised);
+  --color-sunken: var(--ss-sunken);
+  --color-line: var(--ss-line);
+  --color-line-strong: var(--ss-line-strong);
+  --color-fg: var(--ss-text);
+  --color-muted: var(--ss-muted);
+  --color-faint: var(--ss-faint);
+  --color-accent: var(--ss-accent);
+  --color-accent-strong: var(--ss-accent-strong);
+  --color-on-accent: var(--ss-on-accent);
+  --color-paper: var(--ss-paper);
+  --color-ink: var(--ss-ink);
+  --color-ink-muted: var(--ss-ink-muted);
+  --color-danger: var(--ss-danger);
+  --color-code: var(--ss-code);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@theme {
+  /* Type scale: major third (1.25) from 16px. */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.35;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.441rem;
+  --text-3xl--line-height: 1.08;
+  --text-4xl: 3.052rem;
+  --text-4xl--line-height: 1.02;
+  --text-5xl: 3.815rem;
+  --text-5xl--line-height: 1;
+}
+
+html {
+  background: var(--ss-canvas);
+  color: var(--ss-text);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ss-accent) 35%, transparent);
+  color: var(--ss-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+
+.on-paper :focus-visible {
+  outline-color: var(--ss-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shiki output: keep the theme colors, let the container handle layout. */
+.code-block pre {
+  margin: 0;
+  padding: 1rem 0;
+  overflow: visible;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+  counter-reset: line;
+  /* Show != and <= as typed, not as ligature glyphs: this code is meant to be copied. */
+  font-variant-ligatures: none;
+}
+
+.code-block code {
+  display: block;
+  min-width: max-content;
+}
+
+.code-block .line {
+  display: inline-block;
+  min-width: 100%;
+  padding-inline: 1rem 1.5rem;
+}
+
+.code-block .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.5rem;
+  margin-inline-end: 1rem;
+  color: var(--ss-faint);
+  text-align: right;
+  user-select: none;
+}
+
+/* Range inputs in the settings panel. */
+.ss-range {
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ss-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--ss-accent) var(--fill, 50%),
+    var(--ss-line-strong) var(--fill, 50%)
+  );
+}
+
+.ss-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ss-line-strong);
+}
+
+.ss-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ss-accent);
+}
+
+.ss-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--ss-text);
+  border: 2px solid var(--ss-canvas);
+}
+
+.ss-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ss-text);
+  border: 2px solid var(--ss-canvas);
+}
+
+/* Native <dialog> pickers. */
+dialog.ss-dialog::backdrop {
+  background: rgb(5 6 4 / 0.72);
+}
+
+/* Thin scrollbars on the dark chrome. */
+.ss-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ss-line-strong) transparent;
+}
+
+/* ---------- Playground micro-interactions (never in the render path) ---------- */
+
+/* Tab panels crossfade when they are switched to. */
+.ss-panel {
+  animation: ss-panel-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ss-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Copy button: the two sheets fold into the corner while the check draws. */
+.ss-copy__sheets {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease-out;
+}
+
+.ss-copy__check {
+  stroke: var(--ss-accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 260ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+
+.ss-copy[data-copied] .ss-copy__sheets {
+  opacity: 0;
+  transform: scale(0.4) rotate(-12deg);
+}
+
+.ss-copy[data-copied] .ss-copy__check {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-panel {
+    animation: none;
+  }
+}

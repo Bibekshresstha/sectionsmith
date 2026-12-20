@@ -1,0 +1,16 @@
+{%- doc -%}
+  Star rating as one image with a text alternative ("Rated 4 out of 5").
+
+  @param {number} rating - Whole stars to fill, 0 to 5.
+
+  @example
+  {% render 'ss-stars', rating: block.settings.rating %}
+{%- enddoc -%}
+{%- assign rating_value = rating | default: 0 | at_most: 5 | at_least: 0 -%}
+<span class="ss-stars" role="img" aria-label="{{ 'sectionsmith.testimonials.rating' | t: rating: rating_value, max: 5 }}">
+  {%- for i in (1..5) -%}
+    <svg class="ss-stars__star{% if i > rating_value %} ss-stars__star--empty{% endif %}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M10 1.8l2.47 5.18 5.68.7-4.18 3.9 1.08 5.62L10 14.44 4.95 17.2l1.08-5.62L1.85 7.68l5.68-.7z"/>
+    </svg>
+  {%- endfor -%}
+</span>

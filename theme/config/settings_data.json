@@ -1,0 +1,53 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "type_header_font": "playfair_display_n4",
+      "type_body_font": "dm_sans_n4",
+      "page_width": 1280,
+      "button_radius": 4,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#1C1B19",
+            "accent": "#7A4E33",
+            "button": "#1C1B19",
+            "button_label": "#FFFFFF",
+            "secondary_button_label": "#1C1B19"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F3EFE8",
+            "text": "#23201C",
+            "accent": "#7A4E33",
+            "button": "#23201C",
+            "button_label": "#F3EFE8",
+            "secondary_button_label": "#23201C"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1F1D1A",
+            "text": "#F3EFE8",
+            "accent": "#E2B48E",
+            "button": "#F3EFE8",
+            "button_label": "#1F1D1A",
+            "secondary_button_label": "#F3EFE8"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#7A4E33",
+            "text": "#FFFFFF",
+            "accent": "#F3D9C2",
+            "button": "#FFFFFF",
+            "button_label": "#4A2F1F",
+            "secondary_button_label": "#FFFFFF"
+          }
+        }
+      }
+    }
+  }
+}
