@@ -229,6 +229,10 @@
   .ss-hotspot--start .ss-hotspot__card { right: 28px; }
   .ss-hotspot--below .ss-hotspot__card { top: -20px; }
   .ss-hotspot--above .ss-hotspot__card { bottom: -20px; }
+  /* Centred over or under the dot: chosen by ss-hotspots.js when the sides would cover another hotspot. */
+  .ss-hotspot--center .ss-hotspot__card { left: 0; transform: translateX(-50%); }
+  .ss-hotspot--center.ss-hotspot--below .ss-hotspot__card { top: 30px; }
+  .ss-hotspot--center.ss-hotspot--above .ss-hotspot__card { bottom: 30px; }
 
   .ss-hotspot__thumb,
   .ss-look__item-thumb {
@@ -324,6 +328,7 @@
     .ss-hotspot .ss-hotspot__card {
       inset: auto 12px 12px 12px;
       width: auto;
+      transform: none;
     }
   }
 

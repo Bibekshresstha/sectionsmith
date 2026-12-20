@@ -13,7 +13,7 @@ Shopify themes only run on Shopify, and client stores sit behind passwords, so t
 | Section | What it does | Storefront JS (gzip) |
 | --- | --- | --- |
 | [Split hero](https://sectionsmith-sthbibek.vercel.app/sections/split-hero) | Image or video beside a heading, text and two buttons, with an optional overlay or text-over-media layout. | 0.6 KB |
-| [Shop the look](https://sectionsmith-sthbibek.vercel.app/sections/shop-the-look) | A room photo with numbered hotspot blocks, each linked to a product and opening a product card. | 0.8 KB |
+| [Shop the look](https://sectionsmith-sthbibek.vercel.app/sections/shop-the-look) | A room photo with numbered hotspot blocks, each linked to a product and opening a product card. | 1.5 KB |
 | [Before and after](https://sectionsmith-sthbibek.vercel.app/sections/before-after) | Up to three drag-to-compare images, driven by a real range input. | 0.7 KB |
 | [Testimonials](https://sectionsmith-sthbibek.vercel.app/sections/testimonials) | Scroll-snap carousel with star ratings, optional product links and optional autoplay. | 1.5 KB |
 | [FAQ](https://sectionsmith-sthbibek.vercel.app/sections/faq) | Native accordion that opens one answer at a time, with FAQPage structured data. | 0.2 KB, editor helper only |
