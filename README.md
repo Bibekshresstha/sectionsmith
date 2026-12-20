@@ -104,7 +104,7 @@ Built to WCAG 2.2 AA, and tested in the browser with the keyboard.
 
 ## Results
 
-**Theme Check** (Shopify CLI 4.6.1): `shopify theme check --path theme` and `--config theme-check:all` both report **19 files inspected with no offenses found**.
+**Theme Check** (Shopify CLI 4.6.1 and 5.2.8; CI pins 5.2.8): `shopify theme check --path theme` and `--config theme-check:all` both report **19 files inspected with no offenses found**.
 
 **Lighthouse, mobile**, Lighthouse CLI against the live site (https://sectionsmith-sthbibek.vercel.app), December 2026, with the motion layer on:
 

@@ -46,5 +46,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --global @shopify/cli
+      # Pinned so a new CLI release with new checks can't break CI unannounced; bump on purpose.
+      - run: npm install --global @shopify/cli@5.2.8
       - run: shopify theme check --path theme --fail-level error

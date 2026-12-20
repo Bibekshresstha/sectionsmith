@@ -8,7 +8,6 @@
   @param {string} [loading] - 'lazy' (default) or 'eager' for the first screen.
   @param {string} [fetchpriority] - 'high' for the main hero image, otherwise 'auto'.
   @param {string} [class] - Class for the img or placeholder svg.
-  @param {string} [alt] - Overrides the image's own alt text.
   @param {string} [placeholder] - Placeholder illustration name, defaults to 'image'.
 
   @example
@@ -18,7 +17,7 @@
   {%- liquid
     assign img_loading = loading | default: 'lazy'
     assign img_priority = fetchpriority | default: 'auto'
-    assign img_alt = alt | default: image.alt
+    assign img_alt = image.alt
     assign img_class = class | default: 'ss-image'
   -%}
   {{
