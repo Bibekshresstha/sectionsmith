@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Internal team board and QA kit (git-ignored).
     ".team/**",
+    // Shopify's Horizon theme pulled from the dev store (git-ignored, see scripts/build-store-theme.mjs).
+    "store-theme/**",
   ]),
 ]);
 

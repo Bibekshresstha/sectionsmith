@@ -25,3 +25,6 @@ next-env.d.ts
 # written by next dev for coding agents
 AGENTS.md
 CLAUDE.md
+
+# Dev store work (Shopify theme source pulled from the store, scratch). Never commit.
+/store-theme/

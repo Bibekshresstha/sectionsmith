@@ -25,6 +25,8 @@
     "test:e2e": "playwright test",
     "theme:check": "shopify theme check --path theme --fail-level error",
     "catalog:refresh": "node scripts/refresh-catalog.mjs",
+    "seed:store": "node scripts/seed-store.mjs",
+    "store:theme": "node scripts/build-store-theme.mjs",
     "gallery:capture": "node scripts/capture-gallery.mjs",
     "verify:pages": "node scripts/verify-pages.mjs"
   },

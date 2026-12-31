@@ -47,6 +47,8 @@ Every section has:
 
 5. In the theme editor, choose **Add section** and pick it.
 
+Horizon 4 and later have no color schemes (they use a color palette and per-section colors), so the sections' color scheme pickers have nothing to choose from. Add a color scheme group to the theme's `config/settings_schema.json` first: copy the `color_scheme_group` setting from `theme/config/settings_schema.json`. Fonts and button corners are picked up from Horizon 4's settings on their own.
+
 The whole `theme/` folder is also a minimal, valid theme (`layout/`, `config/`, `locales/`, `templates/index.json` with all eight sections) that can be pushed to a development store as-is. The demo template references images as `shopify://shop_images/<product>-<n>.png`; on a store without those files the sections show their placeholders.
 
 ## How the playground works
@@ -151,6 +153,18 @@ npm run verify:pages      # screenshots + console-error check for every page (se
 ```
 
 No environment variables are required. `.env.example` documents the two optional ones (`NEXT_PUBLIC_SITE_URL`, and `SECTIONSMITH_OFFLINE=1` to skip the build-time catalog request).
+
+### Put it on a development store
+
+```sh
+shopify store auth --store <shop>.myshopify.com
+npm run seed:store -- --store <shop>.myshopify.com   # the catalog: products, collections, the demo images, a page, the main menu (safe to re-run)
+shopify theme pull --store <shop>.myshopify.com --theme <Horizon theme id> --path store-theme/horizon
+npm run store:theme                                  # store-theme/build = Horizon + the pack + the demo home page
+shopify theme push --store <shop>.myshopify.com --path store-theme/build --unpublished --theme "Horizon + Sectionsmith"
+```
+
+`store-theme/` holds Shopify's theme source and is git-ignored. `scripts/build-store-theme.mjs` lists what it changes in Horizon and why.
 
 ### Point it at real data
 
